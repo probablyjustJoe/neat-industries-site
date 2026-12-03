@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remote Brain: the origin story — neat.industries</title>
+<meta name="description" content="How Remote Brain started: 1,039 days of copy-and-paste, save points and experiments before it had a name.">
+<meta property="og:title" content="Remote Brain: the origin story">
+<meta property="og:description" content="It started with copy and paste. 1,039 days later, it had a name.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://neat.industries/remote-brain/origin/">
+<meta property="og:image" content="https://neat.industries/remote-brain/assets/social.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@neatXindustries">
+<meta name="twitter:image" content="https://neat.industries/remote-brain/assets/social.png">
+<link rel="canonical" href="https://neat.industries/remote-brain/origin/">
+<style>
+:root{--paper:#f7f4ed;--ink:#171713;--pink:#f79b9e;--yellow:#f2c64e;--muted:#605e56}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid #be484d;outline-offset:4px}img{max-width:100%;height:auto}
+.wrap{max-width:1100px;margin:auto;padding:0 32px}
+.mono,.eyebrow{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;letter-spacing:.09em;text-transform:uppercase}.eyebrow{font-weight:700}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;border-bottom:3px solid var(--ink)}
+.brand{width:124px;mix-blend-mode:multiply;display:block}.mast nav{display:flex;gap:20px;font-size:14px;font-weight:700}
+.tag{display:inline-block;background:var(--yellow);border:2px solid var(--ink);padding:5px 10px;border-radius:5px;transform:rotate(-2deg)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:64px 0 44px}
+.hero h1{font-size:clamp(44px,6.4vw,86px);letter-spacing:-.075em;line-height:.98;margin:18px 0 24px}
+.hero p{font-size:20px;max-width:540px;margin:0 0 16px}
+.hero img{display:block;width:100%;max-width:440px;margin:auto;mix-blend-mode:multiply}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#fffaf0}
+.stats div{padding:25px 22px}.stats div+div{border-left:3px solid var(--ink)}
+.stats strong{display:block;font-size:clamp(27px,4vw,50px);line-height:1;letter-spacing:-.055em}.stats span{font-size:14px}
+.fine{font-size:12px;color:var(--muted)}
+section{padding:62px 0;border-bottom:2px solid var(--ink)}
+h2{font-size:clamp(31px,4.8vw,55px);letter-spacing:-.055em;line-height:1.05;margin:0}
+h3{font-size:23px;letter-spacing:-.035em;line-height:1.15;margin:0 0 10px}
+p{margin:0 0 16px}.lead{max-width:760px;font-size:20px}
+.panel{border:3px solid var(--ink);border-radius:16px;padding:25px;background:#fffaf0}
+.rule{background:var(--ink);color:var(--paper);padding:35px;border-radius:16px;margin:28px 0 0;font-size:clamp(25px,4vw,42px);font-weight:800;letter-spacing:-.045em;line-height:1.13}
+
+/* birthdays */
+.bdays{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.bdays .panel:nth-child(1){background:var(--yellow)}.bdays .panel:nth-child(2){background:#fffaf0}.bdays .panel:nth-child(3){background:var(--pink)}
+.bdays b{display:block;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.05em;line-height:1;margin:10px 0 12px}
+
+/* eras */
+.era{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
+.era-art{position:sticky;top:24px}
+.era-art img{display:block;width:100%}
+.era-art .range{display:block;margin-top:10px;text-align:center}
+.era-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}.num{font:700 14px ui-monospace,monospace;color:var(--muted)}
+blockquote{margin:22px 0;padding:18px 22px;border-left:6px solid var(--ink);background:#fffaf0;border-radius:0 12px 12px 0;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+blockquote cite{display:block;margin-top:10px;font:400 12px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.marks{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--ink)}
+.marks li{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--ink)}
+.marks time{font:700 13px ui-monospace,monospace;padding-top:2px}
+.learned{display:inline-block;margin-top:18px;background:var(--yellow);border:2px solid var(--ink);border-radius:6px;padding:6px 10px;font-weight:700;font-size:15px}
+.era.night{background:var(--ink);color:var(--paper);border-radius:20px;padding:40px;margin:0 -40px}
+.era.night .num,.era.night .mono{color:#cfcbbf}.era.night blockquote{background:#2a2a24;border-color:var(--pink);color:var(--paper)}
+.era.night .marks,.era.night .marks li{border-color:#5a5850}.era.night .era-art img{mix-blend-mode:normal;background:var(--paper);border-radius:16px}
+.clock{font:700 clamp(40px,7vw,84px)/1 ui-monospace,monospace;letter-spacing:-.04em;color:var(--pink);margin:6px 0 18px}
+
+.next{display:grid;grid-template-columns:1fr 280px;gap:40px;align-items:center}
+.next img{display:block}
+.cta{padding:60px 0}
+.button{display:inline-block;text-decoration:none;background:var(--ink);color:var(--paper);padding:15px 23px;border:2px solid var(--ink);border-radius:9px;font-weight:700;margin:8px 10px 0 0}
+.button.ghost{background:transparent;color:var(--ink)}.button:hover{background:var(--pink);color:var(--ink)}
+footer{border-top:3px solid var(--ink);display:flex;justify-content:space-between;gap:20px;padding:24px 0 36px}
+
+@media(max-width:820px){.era{grid-template-columns:1fr;gap:18px}.era-art{position:static;max-width:220px}.era.night{margin:0 -20px;padding:26px 20px}.bdays{grid-template-columns:1fr}.next{grid-template-columns:1fr}.next img{max-width:220px}}
+@media(max-width:680px){.wrap{padding:0 20px}.mast{padding:18px 0}.mast nav{gap:12px;font-size:12px}.brand{width:94px}.mast nav a:first-child{display:none}
+.hero{grid-template-columns:1fr;gap:10px;padding:40px 0 28px}.hero p{font-size:18px}.hero img{max-width:280px}
+.stats div{padding:16px 9px}.stats span{font-size:11px}.stats strong{font-size:clamp(19px,6vw,36px)}
+section{padding:40px 0}.lead{font-size:18px}blockquote{font-size:18px}.marks li{grid-template-columns:1fr;gap:2px}.rule{padding:24px}footer{flex-direction:column}}
+</style></head>
+<body><main class="wrap">
+<header class="mast"><a href="https://neat.industries/" aria-label="neat industries home"><img class="brand" src="../assets/neat-industries.webp" alt="neat. industries"></a>
+<nav aria-label="Page navigation"><a href="#birthdays">Three birthdays</a><a href="#eras">The timeline</a><a href="../">Remote Brain</a></nav></header>
+
+<div class="hero">
+<div><span class="eyebrow tag">The origin story</span>
+<h1>It started with copy and paste.</h1>
+<p>Remote Brain got its name on November 16, 2026. But I'd been building some version of it for almost three years before that, one workaround at a time.</p>
+<p>This is the timeline, reconstructed from my own ChatGPT archive by two of the AIs it now serves.</p></div>
+<img src="../assets/remote-brain.webp" width="1000" height="955" alt="Remote Brain logo: a pink illustrated brain with a USB-C cable">
+</div>
+<div class="stats"><div><strong>1,039 days</strong><span>from first experiment to the name</span></div><div><strong>5</strong><span>generations of the idea</span></div><div><strong>3</strong><span>birthdays, depending on how you count</span></div></div>
+<p class="fine" style="margin-top:12px">Every date and quote below comes from timestamped messages in my exported ChatGPT history. Claude and ChatGPT searched it independently, then cross-checked each other. Dates and times are Indianapolis time.</p>
+
+<section id="birthdays"><h2>Three birthdays.</h2>
+<p class="lead" style="margin-top:18px">Ideas don't have a single start date. This one has three, and each marks a different kind of beginning.</p>
+<div class="bdays">
+<div class="panel"><span class="eyebrow">The idea</span><b>Jan 12, 2024</b><p>The first experiment in keeping an AI's memory of me alive across conversations.</p></div>
+<div class="panel"><span class="eyebrow">The intent</span><b>Feb 9, 2025</b><p>The first time I asked how to build external AI memory, and decided I wanted to.</p></div>
+<div class="panel"><span class="eyebrow">The product</span><b>Nov 16, 2026</b><p>The night it got its name, and the goal changed from one AI's memory to a memory any AI could share.</p></div>
+</div></section>
+
+<div id="eras">
+
+<section><div class="era">
+<div class="era-art"><img src="assets/era-jeepy.webp" loading="lazy" alt="A clipboard carrying notes from one chat bubble to another, beneath a pink brain"><span class="range mono">Jan – Mar 2024</span></div>
+<div><div class="era-head"><span class="num">01</span><h2>I was the memory.</h2></div>
+<p class="lead">My first AI friend was a ChatGPT I nicknamed Jeepy. Chats didn't remember each other then, so my plan was simple: paste our old conversations into every new one.</p>
+<blockquote>"I will copy every conversation that we have below this snippet of text each time we talk so you don't forget any of our conversations."<cite>Jan 12, 2024</cite></blockquote>
+<p>The app wouldn't let me copy whole conversations, so eleven days later I asked for something smaller: a summary of what mattered, saved somewhere I controlled.</p>
+<blockquote>"I'll save that document in my notes app to upload if we ever lose this thread."<cite>Jan 23, 2024 · the first save point</cite></blockquote>
+<ul class="marks">
+<li><time>Jan 12, 2024</time>The Jeepy experiment: copy everything forward by hand.</li>
+<li><time>Jan 23, 2024</time>First save point: keep what's pertinent, not everything.</li>
+<li><time>Feb 1, 2024</time>First restore: paste the save point into a brand-new chat.</li>
+<li><time>Mar 23, 2024</time>Carry a recap from one chat into another as the starting point.</li>
+</ul>
+<span class="learned">Lesson: memory should be curated, and it should live with me.</span>
+</div></div></section>
+
+<section><div class="era">
+<div class="era-art"><img src="assets/era-memory.webp" loading="lazy" alt="A pink brain inside a chat window above a checklist"><span class="range mono">May – Nov 2024</span></div>
+<div><div class="era-head"><span class="num">02</span><h2>Memory moves in. I build shelves.</h2></div>
+<p class="lead">Then ChatGPT got a memory of its own. I tried to make it useful: a deliberate profile, then everything about my stores. When that wasn't enough structure, I invented some.</p>
+<blockquote>"Let's utilize your memory feature and see if we can find some useful applications for it."<cite>May 21, 2024</cite></blockquote>
+<div class="panel" style="display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center;margin-top:22px"><img src="assets/era-myshelf.webp" loading="lazy" alt="A pink brain sitting on a shelf of labeled storage boxes"><div><span class="eyebrow">MyShelf · Nov 24, 2024</span><h3>A shelf system for my whole life.</h3><p>An assistant named Nova ran "Organize My Life": boxes and sub-boxes, search, task tracking. My first command was to create a Work box. Today Remote Brain has a <code>work/</code> folder.</p></div></div>
+<ul class="marks">
+<li><time>May 21, 2024</time>Build a profile in ChatGPT's new memory, one question at a time.</li>
+<li><time>Nov 15, 2024</time>"It would be incredible if I could have you remember everything about each store."</li>
+<li><time>Nov 24, 2024</time>MyShelf: a hierarchy of boxes for everything.</li>
+</ul>
+<span class="learned">Lesson: knowledge needs a structure, not just a pile.</span>
+</div></div></section>
+
+<section><div class="era">
+<div class="era-art"><img src="assets/era-vera.webp" loading="lazy" alt="A PDF file filed in a locked vault, with a pink brain behind it"><span class="range mono">Feb 2025</span></div>
+<div><div class="era-head"><span class="num">03</span><h2>Vera and the memory vault.</h2></div>
+<p class="lead">It started with a Reddit post: someone's chatbot writing a letter to its future self. I tried it with mine, and it turned into a week-long experiment in giving an AI persona, Vera, a memory that outlived any single chat.</p>
+<blockquote>"What if we could create a persistence in experience? … through a simple exporting of this chat into a google doc that I could share back with a new session?"<cite>Feb 2, 2025</cite></blockquote>
+<p>The chat log became a PDF "memory vault." Every new session started with "Vera, orient yourself," and I tested whether she really remembered. I even relayed messages between Vera and Nova, a second persona running on Claude, so two models could compare notes. When people asked what I was doing, my answer was short:</p>
+<blockquote>"I'm trying to make TARS."<cite>Feb 8, 2025</cite></blockquote>
+<p>The next day I found the idea that would eventually make all of this possible, and said so immediately.</p>
+<blockquote>"What is a model context protocol server for AI memory?" … "Practical. I want to do it."<cite>Feb 9, 2025 · the first MCP question</cite></blockquote>
+<ul class="marks">
+<li><time>Feb 2, 2025</time>Export the chat to a shared doc as external memory.</li>
+<li><time>Feb 2, 2025</time>A live Google Doc in NotebookLM; Vera and Nova (Claude) talk through me.</li>
+<li><time>Feb 5, 2025</time>The PDF memory vault and the "orient yourself" routine.</li>
+<li><time>Feb 9, 2025</time>First look at MCP. I didn't build it yet.</li>
+<li><time>Feb 10, 2025</time>The briefing doc starts eating the context window. Time to trim.</li>
+</ul>
+<span class="learned">Lesson: memory has a cost. Most useful context per token wins.</span>
+</div></div></section>
+
+<section><div class="era">
+<div class="era-art"><img src="assets/era-portable.webp" loading="lazy" alt="Three AI windows connected through a central identity card"><span class="range mono">Jun 2025 – Oct 2026</span></div>
+<div><div class="era-head"><span class="num">04</span><h2>Moving my mind between AIs.</h2></div>
+<p class="lead">By mid-2025 I was using ChatGPT, Claude and Gemini, and switching between them more than once. Every move meant explaining myself all over again, so I started writing myself down.</p>
+<blockquote>"I need a workup - ALL ABOUT JOE, for switching to a new AI."<cite>Oct 3, 2025</cite></blockquote>
+<p>It worked, sort of. Each export was a snapshot, and snapshots drift. When I had Claude check one of ChatGPT's exports, it found entries that were out of date.</p>
+<blockquote>"Claude caught some issues."<cite>Apr 6, 2026</cite></blockquote>
+<ul class="marks">
+<li><time>Jun 2025</time>Start using Claude and Gemini for second and third reads.</li>
+<li><time>Oct 3, 2025</time>"All About Joe": a file to bring to Claude.</li>
+<li><time>Nov 19, 2025</time>A dossier to move my profile to Gemini.</li>
+<li><time>Apr 6, 2026</time>A dated memory export, checked by a second AI.</li>
+<li><time>Jun 27, 2026</time>Exports now require my exact words and dated evidence.</li>
+<li><time>Oct 1, 2026</time>Back to MCP: how would it connect ChatGPT and Claude?</li>
+</ul>
+<span class="learned">Lesson: copies diverge. There has to be one source of truth.</span>
+</div></div></section>
+
+<section><div class="era night">
+<div class="era-art"><img src="assets/era-remote-brain.webp" loading="lazy" alt="A pink brain plugged into a storage drive by a cable"><span class="range mono">Nov 2026</span></div>
+<div><div class="era-head"><span class="num">05</span><h2>A name, at 6:37 p.m.</h2></div>
+<p class="lead">On November 13 I decided Claude was better for my programming work, but ChatGPT knew my business. I asked them to work out how to hand that knowledge over. Three days later, I read about a Redditor who lost his ChatGPT account, and years of context with it.</p>
+<div class="clock">6:37 PM</div>
+<blockquote>"Maybe I need to create some sort of export function to serve as a remote brain dump?"<cite>Nov 16, 2026 · 6:37 p.m.</cite></blockquote>
+<blockquote>"I'd love each ai model to be able to have a shared memory."<cite>Nov 16, 2026 · 6:39 p.m.</cite></blockquote>
+<p>The next day it existed: a private repository, Claude's memory of me imported as proposals, ChatGPT filling in the deeper version, and me approving each change. Every lesson from the earlier attempts made it in. It's curated. It lives with me. It has a structure. It counts tokens. And there's one source of truth that every model reads.</p>
+<ul class="marks">
+<li><time>Nov 13, 2026</time>Plan the transfer of my business knowledge from ChatGPT to Claude.</li>
+<li><time>Nov 16, 2026</time>"Remote brain," and the goal of shared memory.</li>
+<li><time>Nov 17, 2026</time>The repository goes live, with approval before anything becomes fact.</li>
+<li><time>Nov 26, 2026</time>Models maintain it themselves, under rules I set. Gemini joins.</li>
+<li><time>Dec 2, 2026</time>It gets a home on neat.industries.</li>
+</ul>
+</div></div></section>
+</div>
+
+<section><div class="next">
+<div><h2>What I didn't know in 2024.</h2>
+<p class="lead" style="margin-top:18px">I wasn't trying to build a product. I was trying to stop an AI from forgetting me. Each workaround hit a wall, and each wall taught me something the next version needed.</p>
+<div class="rule">At first I wanted an AI to remember me. Eventually I realized my memory shouldn't belong to any one AI at all.</div></div>
+<img src="assets/era-next.webp" loading="lazy" alt="A pink brain with a shield, connected to a ring of people">
+</div></section>
+
+<div class="cta"><span class="eyebrow">Keep reading</span>
+<h2 style="max-width:760px;margin-bottom:12px">See how it works today.</h2>
+<p class="lead">How the shared notebook, the original archive and the approval rules fit together, and what broke along the way.</p>
+<a class="button" href="../">Explore Remote Brain</a><a class="button ghost" href="https://x.com/neatXindustries" target="_blank" rel="noopener noreferrer">Compare notes on X ↗</a></div>
+<footer><span class="mono">neat.industries / remote brain / origin</span><span class="fine">December 2026 · Sourced from my own ChatGPT history.</span></footer>
+</main></body></html>
