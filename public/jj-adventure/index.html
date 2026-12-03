@@ -25,7 +25,7 @@ img{max-width:100%;height:auto}
 /* hero */
 .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:44px;padding:64px 0 40px}
 .hero h1{font-size:clamp(44px,6.2vw,84px);letter-spacing:-.075em;line-height:.98;margin:18px 0 24px}
-.hero p{font-size:21px;max-width:520px;margin:0 0 16px}
+.hero p{font-size:19px;max-width:520px;margin:0 0 16px}.hero .sub{font-size:24px;font-weight:700;letter-spacing:-.02em}
 .tag{display:inline-block;background:var(--yellow);border:2px solid var(--ink);padding:5px 10px;border-radius:5px;transform:rotate(-2deg)}
 .screen{background:var(--ink);border-radius:18px 18px 54px 18px;padding:22px 22px 18px;box-shadow:8px 8px 0 var(--pink);transform:rotate(1.5deg)}
 .screen img{display:block;width:100%;border-radius:4px;border:3px solid #2f2f29}
@@ -56,6 +56,7 @@ p{margin:0 0 16px}.lead{max-width:760px;font-size:20px}
 .panel{border:3px solid var(--ink);border-radius:16px;padding:25px;background:#fffaf0}
 .panel.pink{background:var(--pink)}.panel.yellow{background:var(--yellow)}.panel.sky{background:var(--sky)}
 .panel p:last-child{margin-bottom:0}
+.spark{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:start}.phone{margin:0}.phone img{display:block;width:100%;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--yellow);transform:rotate(2deg)}.phone figcaption{margin-top:14px}
 .rule{background:var(--ink);color:var(--paper);padding:35px;border-radius:16px;margin:28px 0 0;font-size:clamp(25px,4vw,42px);font-weight:800;letter-spacing:-.045em;line-height:1.13}
 
 /* world */
@@ -80,6 +81,13 @@ p{margin:0 0 16px}.lead{max-width:760px;font-size:20px}
 @keyframes ride{to{background-position:-592px 0}}
 @keyframes cross2{from{transform:translateX(-160px)}to{transform:translateX(720px)}}
 .stage .chip{position:absolute;top:14px;left:14px;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:4px 8px}
+.dept{margin-top:28px;border-top:3px solid var(--ink);padding-top:18px}.dept summary{font-size:20px;font-weight:800;letter-spacing:-.03em;cursor:pointer}.dept .fine{margin:10px 0 18px}
+.sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sheet{all:unset;cursor:zoom-in;display:block;border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:#fffaf0}.sheet:focus-visible{outline:3px solid #be484d;outline-offset:3px}
+.sheet img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.sheet span{display:block;padding:8px 12px;border-top:3px solid var(--ink);font-weight:700;font-size:14px}
+.cards figure{cursor:zoom-in}
+dialog{border:3px solid var(--ink);border-radius:14px;padding:0;max-width:min(94vw,1100px);background:var(--paper)}dialog::backdrop{background:rgba(23,23,19,.8)}
+dialog img{display:block;max-width:100%;max-height:80vh}dialog button{all:unset;cursor:pointer;display:block;padding:10px 14px;font-weight:700;text-align:right;border-bottom:3px solid var(--ink)}
 .rules li{margin-bottom:8px}.rules{padding-left:20px;margin:0}
 
 /* v1 */
@@ -99,7 +107,7 @@ p{margin:0 0 16px}.lead{max-width:760px;font-size:20px}
 .button:hover{background:var(--pink);color:var(--ink)}
 footer{border-top:3px solid var(--ink);display:flex;justify-content:space-between;gap:20px;padding:24px 0 36px}
 
-@media(max-width:820px){.three{grid-template-columns:1fr}.lab{grid-template-columns:1fr}}
+@media(max-width:820px){.three{grid-template-columns:1fr}.lab{grid-template-columns:1fr}.spark{grid-template-columns:1fr}.phone{max-width:240px}.sheets{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.wrap{padding:0 20px}.mast{padding:18px 0}.mast nav{gap:12px;font-size:12px}.brand{width:94px}
 .hero{grid-template-columns:1fr;gap:30px;padding:40px 0 24px}.hero p{font-size:18px}.screen{transform:none;padding:14px 14px 12px}
 .stats div{padding:16px 9px}.stats span{font-size:11px}.stats strong{font-size:clamp(19px,6vw,36px)}
@@ -114,9 +122,10 @@ section{padding:40px 0}.two{grid-template-columns:1fr;gap:13px}.cards{grid-templ
 
 <div class="hero">
 <div><span class="eyebrow tag">A work in progress</span>
-<h1>A game for an audience of one.</h1>
-<p>JJ's Adventure is a Game Boy Color game I'm making for my son, JJ. It's set in our house, our neighborhood and our park, and he plays it on a handheld of his own.</p>
-<a href="#why">Why I'm making it ↓</a></div>
+<h1>JJ's Adventure.</h1>
+<p class="sub">A little game made for an audience of one.</p>
+<p>My son JJ is five. He's autistic. I wanted to build a video game where the world he explores is the world he already knows, and he gets to be the hero.</p>
+<a href="#why">Why a Game Boy? ↓</a></div>
 <figure class="screen" style="margin:0"><img src="assets/title-screen.webp" width="900" height="900" alt="Pixel-art title screen reading JJ's Adventure, with a smiling curly-haired boy wearing a red backpack in front of a two-story brick house and a PRESS START button"><figcaption class="label mono"><span><span class="led"></span>Power</span><span>Title screen</span></figcaption></figure>
 </div>
 
@@ -124,13 +133,16 @@ section{padding:40px 0}.two{grid-template-columns:1fr;gap:13px}.cards{grid-templ
 <div class="stats"><div><strong>1 player</strong><span>JJ, age five</span></div><div><strong>Game Boy</strong><span>Color, played on a ModRetro Chromatic</span></div><div><strong>v1</strong><span>very much in progress</span></div></div>
 <p class="fine">A personal project for my family, not a commercial game. It isn't available to download.</p>
 
-<section id="why"><div class="section-head"><span class="num">01</span><h2>Why I'm making it.</h2></div>
-<p class="lead">JJ is my son. He's five, and he's autistic.</p>
-<p class="lead">When I saw OpenAI had released a Game Boy on OpenAI Supply, I got curious about why. Then it clicked: I could make JJ a game that was entirely his, and give him a device that was his to play it on.</p>
-<div class="rule">Not a game for everyone. A game made for one kid, set in his own world.</div>
+<section id="why"><div class="section-head"><span class="num">01</span><h2>Why a Game Boy?</h2></div>
+<div class="spark"><div>
+<p class="lead">I saw a Game Boy-style handheld on OpenAI Supply and got curious about why OpenAI was selling one. Then it clicked: I could make JJ his own games, and give him a dedicated device to play them on.</p>
+<p class="lead">The game is built for Game Boy Color hardware and played on the ModRetro Chromatic.</p>
+<div class="rule">Not just another game off the shelf. Something that exists because he does.</div></div>
+<figure class="phone"><img src="assets/emulator.webp" width="828" height="1800" loading="lazy" alt="JJ's Adventure title screen running in the Delta emulator on a phone"><figcaption class="fine">Early title screen running in Delta. The physical target is the Chromatic.</figcaption></figure></div>
 </section>
 
-<section id="world"><div class="section-head"><span class="num">02</span><h2>It's our world.</h2></div>
+<section id="world"><div class="section-head"><span class="num">02</span><h2>Familiar places. Unfamiliar adventures.</h2></div>
+<p class="lead">The fun is in taking places JJ already knows and imagining what might be just around the corner.</p>
 <div class="two">
 <div class="panel yellow"><span class="eyebrow">Home</span><h3>Our house is level one.</h3><p>The house on the title screen is our house. The adventure starts at home, heads out into the neighborhood, and comes back again.</p></div>
 <div class="panel sky"><span class="eyebrow">The park</span><h3>The real park, in pixels.</h3><p>The park level isn't a generic playground. It's our park, drawn from satellite images and drone footage, so the places JJ knows are where he'd expect them.</p></div>
@@ -138,8 +150,8 @@ section{padding:40px 0}.two{grid-template-columns:1fr;gap:13px}.cards{grid-templ
 <figure class="park"><img src="assets/park.webp" width="1760" height="316" loading="lazy" alt="Wide pixel-art panorama of a neighborhood park: a brick clubhouse, a parking lot, a soccer goal, trees and a green playground"><figcaption><span>The park level, from satellite and drone reference.</span><span class="mono">Scroll &rarr; in game</span></figcaption></figure>
 </section>
 
-<section id="cast"><div class="section-head"><span class="num">03</span><h2>The cast.</h2></div>
-<p class="lead">The people, and cats, JJ meets along the way are the ones he knows best.</p>
+<section id="cast"><div class="section-head"><span class="num">03</span><h2>Every hero needs a home team.</h2></div>
+<p class="lead">The people and pets in JJ's life become part of his little pixel-art world.</p>
 <div class="cards">
 <figure><img src="assets/love-daddy.webp" loading="lazy" alt="Pixel-art card: Daddy loves JJ, a bearded dad hugging a laughing curly-haired boy"><figcaption>Daddy <span class="mono">Hug</span></figcaption></figure>
 <figure><img src="assets/love-mommy.webp" loading="lazy" alt="Pixel-art card: Mommy loves JJ, a woman with curly hair and glasses hugging JJ"><figcaption>Mommy <span class="mono">Hug</span></figcaption></figure>
@@ -150,18 +162,19 @@ section{padding:40px 0}.two{grid-template-columns:1fr;gap:13px}.cards{grid-templ
 </div>
 </section>
 
-<section id="made"><div class="section-head"><span class="num">04</span><h2>Who did what.</h2></div>
-<p class="lead">I made it with two AI assistants, and gave each a clear job.</p>
+<section id="made"><div class="section-head"><span class="num">04</span><h2>Two AIs. One very specific brief.</h2></div>
+<p class="lead">An experiment in creative collaboration, not just code generation.</p>
 <div class="three">
-<div class="panel pink credit"><span class="eyebrow">Me</span><h3>Producer</h3><p>The idea, the decisions, and testing it with the one player who matters.</p></div>
-<div class="panel credit"><span class="eyebrow">ChatGPT</span><h3>Art director</h3><p>Characters, scenes, sprite sheets and the title screen.</p></div>
-<div class="panel credit"><span class="eyebrow">Claude</span><h3>Engineer</h3><p>Turning the art into assets the hardware can use, and building the game that runs them.</p></div>
+<div class="panel pink credit"><span class="eyebrow">Direction</span><h3>Me</h3><p>The idea, the world, the people and the reason to make it.</p></div>
+<div class="panel credit"><span class="eyebrow">Art direction</span><h3>ChatGPT</h3><p>Character designs, environments, visual concepts and animation studies.</p></div>
+<div class="panel credit"><span class="eyebrow">Engineering</span><h3>Claude</h3><p>Turning the ideas and assets into a playable Game Boy game.</p></div>
 </div>
 <div class="lab">
 <div class="stage" role="img" aria-label="Animated sprite: JJ and his big brother riding a motorbike together across the screen"><span class="chip mono">Two-up ride &middot; 4 frames</span><div class="rider"></div></div>
 <div class="panel yellow"><span class="eyebrow">Game Boy rules</span><h3>Big art, tiny screen.</h3>
 <ul class="rules"><li>Every sprite sits on an exact 8-pixel grid.</li><li>Each sprite gets three colors plus transparent. That's it.</li><li>No blur, no anti-aliasing. Every pixel is a decision.</li><li>Full-size originals are kept, so the art can be redone as the game grows.</li></ul></div>
 </div>
+<details class="dept"><summary>Open the art department: sprite studies</summary><p class="fine">Original concept sheets, not necessarily hardware-ready sprites.</p><div class="sheets"><button type="button" class="sheet" data-full="assets/space-sprites.webp"><img src="assets/space-sprites.webp" loading="lazy" alt="JJ: space helmet pixel-art sprite sheet"><span>JJ: space helmet</span></button><button type="button" class="sheet" data-full="assets/bike-sprites.webp"><img src="assets/bike-sprites.webp" loading="lazy" alt="JJ and Bro: bike ride pixel-art sprite sheet"><span>JJ and Bro: bike ride</span></button><button type="button" class="sheet" data-full="assets/mommy-sprites.webp"><img src="assets/mommy-sprites.webp" loading="lazy" alt="Mommy: expressions and movement pixel-art sprite sheet"><span>Mommy: expressions and movement</span></button><button type="button" class="sheet" data-full="assets/dad-sprites.webp"><img src="assets/dad-sprites.webp" loading="lazy" alt="Daddy: poses and movement pixel-art sprite sheet"><span>Daddy: poses and movement</span></button><button type="button" class="sheet" data-full="assets/dad-sprites-alt.webp"><img src="assets/dad-sprites-alt.webp" loading="lazy" alt="Daddy: alternate study pixel-art sprite sheet"><span>Daddy: alternate study</span></button><button type="button" class="sheet" data-full="assets/sissy-sprites.webp"><img src="assets/sissy-sprites.webp" loading="lazy" alt="Sissy: movement pixel-art sprite sheet"><span>Sissy: movement</span></button><button type="button" class="sheet" data-full="assets/amanda-sprites.webp"><img src="assets/amanda-sprites.webp" loading="lazy" alt="Amanda: movement pixel-art sprite sheet"><span>Amanda: movement</span></button><button type="button" class="sheet" data-full="assets/hopper-sprites.webp"><img src="assets/hopper-sprites.webp" loading="lazy" alt="Hopper: movement pixel-art sprite sheet"><span>Hopper: movement</span></button><button type="button" class="sheet" data-full="assets/moody-sprites.webp"><img src="assets/moody-sprites.webp" loading="lazy" alt="Moody: movement pixel-art sprite sheet"><span>Moody: movement</span></button></div></details>
 </section>
 
 <section id="v1"><div class="section-head"><span class="num">05</span><h2>Version one.</h2></div>
@@ -175,9 +188,16 @@ section{padding:40px 0}.two{grid-template-columns:1fr;gap:13px}.cards{grid-templ
 <p style="margin-top:22px">It already runs on the Chromatic with several levels. The rest is coming together one scene at a time.</p>
 </section>
 
-<div class="cta"><div><span class="eyebrow">Open conversation</span><h2>Making something for one person?</h2>
-<p class="lead">I'd love to hear about games, books or anything else people are building for one specific kid.</p>
+<div class="cta"><div><span class="eyebrow">Still on the workbench</span><h2>Little by little.<br>One adventure at a time.</h2>
+<p class="lead">JJ's Adventure is very much a work in progress. This is a look at what we're making, not a finished game or a release announcement. If you're making something for one specific kid, I'd love to compare notes.</p>
 <a class="button" href="https://x.com/neatXindustries" target="_blank" rel="noopener noreferrer">Connect with @neatXindustries on X ↗</a></div>
 <img class="pixel" src="assets/jj-cheer.webp" width="300" height="335" loading="lazy" alt="JJ in a space helmet, cheering with his arms up"></div>
 <footer><span class="mono">neat.industries / jj's adventure</span><span class="fine">December 2026 · A work in progress.</span></footer>
-</main></body></html>
+</main>
+<dialog id="viewer"><button type="button" aria-label="Close enlarged artwork">Close ✕</button><img alt=""></dialog>
+<script>{const d=document.getElementById('viewer'),im=d.querySelector('img');
+const open=(src,alt)=>{im.src=src;im.alt=alt;d.showModal()};
+document.querySelectorAll('.sheet').forEach(b=>b.addEventListener('click',()=>open(b.dataset.full,b.querySelector('img').alt)));
+document.querySelectorAll('.cards figure').forEach(f=>{const i=f.querySelector('img');f.tabIndex=0;f.setAttribute('role','button');f.addEventListener('click',()=>open(i.src,i.alt));f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i.src,i.alt)}})});
+d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});}</script>
+</body></html>
