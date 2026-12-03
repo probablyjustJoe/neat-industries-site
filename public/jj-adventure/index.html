@@ -56,7 +56,7 @@ p{margin:0 0 16px}.lead{max-width:760px;font-size:20px}
 .panel{border:3px solid var(--ink);border-radius:16px;padding:25px;background:#fffaf0}
 .panel.pink{background:var(--pink)}.panel.yellow{background:var(--yellow)}.panel.sky{background:var(--sky)}
 .panel p:last-child{margin-bottom:0}
-.spark{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:start}.phone{margin:0}.phone img{display:block;width:100%;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--yellow);transform:rotate(2deg)}.phone figcaption{margin-top:14px}
+.spark{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start}.phone{margin:0}.phone img{display:block;width:100%;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--yellow);transform:rotate(2deg)}.phone figcaption{margin-top:14px}
 .rule{background:var(--ink);color:var(--paper);padding:35px;border-radius:16px;margin:28px 0 0;font-size:clamp(25px,4vw,42px);font-weight:800;letter-spacing:-.045em;line-height:1.13}
 
 /* world */
@@ -100,6 +100,9 @@ dialog img{display:block;max-width:100%;max-height:80vh}dialog button{all:unset;
 .abtn.b{background:#7a3a8c}.ab{display:flex;gap:10px;align-items:flex-end}.ab .abtn:first-child{margin-bottom:-14px}
 .pills{display:flex;flex-direction:column;gap:12px;margin-left:auto}.pill{display:block;width:50px;height:14px;border-radius:8px;background:var(--ink);transform:rotate(-24deg)}
 .keys{list-style:none;padding:0;margin:0}.keys li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--ink)}.keys li:last-child{border-bottom:0}.keys b{font-family:ui-monospace,monospace;font-size:13px;text-transform:uppercase;padding-top:2px}
+.real{margin:34px 0 8px;font-size:30px}.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.shots figure{margin:0;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#fffaf0}.shots img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 30%}
+.shots figcaption{padding:9px 12px;border-top:3px solid var(--ink);font-size:14px;font-weight:700}.shots b{font-family:ui-monospace,monospace;font-size:11px;text-transform:uppercase;background:var(--yellow);border:1.5px solid var(--ink);border-radius:4px;padding:2px 5px;margin-right:6px}
 .checks{list-style:none;padding:0;margin:0}.checks li{padding:9px 0;border-bottom:1px solid var(--ink);display:flex;gap:10px}
 .checks li:last-child{border-bottom:0}.checks b{font-family:ui-monospace,monospace}
 
@@ -110,7 +113,7 @@ dialog img{display:block;max-width:100%;max-height:80vh}dialog button{all:unset;
 .button:hover{background:var(--pink);color:var(--ink)}
 footer{border-top:3px solid var(--ink);display:flex;justify-content:space-between;gap:20px;padding:24px 0 36px}
 
-@media(max-width:820px){.three{grid-template-columns:1fr}.lab{grid-template-columns:1fr}.spark{grid-template-columns:1fr}.phone{max-width:240px}.sheets{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.three{grid-template-columns:1fr}.lab{grid-template-columns:1fr}.spark{grid-template-columns:1fr}.phone{max-width:240px}.sheets{grid-template-columns:1fr 1fr}.shots{grid-template-columns:1fr 1fr;gap:12px}.shots figcaption{font-size:12px}}
 @media(max-width:680px){.wrap{padding:0 20px}.mast{padding:18px 0}.mast nav{gap:12px;font-size:12px}.brand{width:94px}
 .hero{grid-template-columns:1fr;gap:30px;padding:40px 0 24px}.hero p{font-size:18px}.screen{transform:none;padding:14px 14px 12px}
 .stats div{padding:16px 9px}.stats span{font-size:11px}.stats strong{font-size:clamp(19px,6vw,36px)}
@@ -141,7 +144,7 @@ section{padding:40px 0}.two{grid-template-columns:1fr;gap:13px}.cards{grid-templ
 <p class="lead">I saw a Game Boy-style handheld on OpenAI Supply and got curious about why OpenAI was selling one. Then it clicked: I could make JJ his own games, and give him a dedicated device to play them on.</p>
 <p class="lead">The game is built for Game Boy Color hardware and played on the ModRetro Chromatic.</p>
 <div class="rule">Not just another game off the shelf. Something that exists because he does.</div></div>
-<figure class="phone"><img src="assets/emulator.webp" width="828" height="1800" loading="lazy" alt="JJ's Adventure title screen running in the Delta emulator on a phone"><figcaption class="fine">Early title screen running in Delta. The physical target is the Chromatic.</figcaption></figure></div>
+<figure class="phone"><img src="assets/device-title.webp" width="720" height="828" loading="lazy" alt="JJ's Adventure title screen on a clear ModRetro Chromatic handheld with lavender buttons"><figcaption class="fine">The title screen on JJ's Chromatic.</figcaption></figure></div>
 </section>
 
 <section id="world"><div class="section-head"><span class="num">02</span><h2>Familiar places. Unfamiliar adventures.</h2></div>
@@ -188,7 +191,16 @@ section{padding:40px 0}.two{grid-template-columns:1fr;gap:13px}.cards{grid-templ
 <div class="panel"><span class="status">In progress</span><h3>What the first version includes.</h3>
 <ul class="checks"><li><b>01</b>JJ himself, recognizably</li><li><b>02</b>Home and the backyard</li><li><b>03</b>A trampoline that turns into a portal</li><li><b>04</b>Exploring the park</li><li><b>05</b>Things to poke at along the way</li><li><b>06</b>Big brother, and the way home</li></ul></div>
 </div>
-<p style="margin-top:22px">It already runs on the Chromatic with several levels. The rest is coming together one scene at a time.</p>
+<h3 class="real">On the real thing.</h3>
+<p>It already runs on the Chromatic with several levels. The rest is coming together one scene at a time.</p>
+<div class="shots">
+<figure><img src="assets/device-mommy.webp" loading="lazy" alt="Mommy loves JJ card from the photo gallery on the Chromatic screen"><figcaption><b>Start</b> His photo gallery</figcaption></figure>
+<figure><img src="assets/device-cats.webp" loading="lazy" alt="Hopper and Moody love JJ card on the Chromatic screen"><figcaption><b>Start</b> The cats made the gallery too</figcaption></figure>
+<figure><img src="assets/device-jump.webp" loading="lazy" alt="JJ jumping above a row of neighborhood houses toward a star"><figcaption><b>B</b> Jumping over the neighborhood</figcaption></figure>
+<figure><img src="assets/device-park.webp" loading="lazy" alt="JJ jumping above the park playground"><figcaption><b>B</b> Jumping at the park</figcaption></figure>
+<figure><img src="assets/device-map.webp" loading="lazy" alt="Top-down view of JJ walking along a neighborhood path"><figcaption><b>D-pad</b> Exploring the neighborhood</figcaption></figure>
+<figure><img src="assets/device-bike.webp" loading="lazy" alt="JJ and his big brother riding a bike through the park parking lot"><figcaption><b>Ride</b> Two-up with Bro</figcaption></figure>
+</div>
 </section>
 
 <div class="cta"><div><span class="eyebrow">Still on the workbench</span><h2>Little by little.<br>One adventure at a time.</h2>
