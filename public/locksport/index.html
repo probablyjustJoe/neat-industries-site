@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5ef">
+<meta name="robots" content="noindex,nofollow">
+<title>Donnovin’s Workbench — neat.industries</title>
+<meta name="description" content="A pocket guide to Donnovin’s locksport kit. Identify a tool, try it on the practice lock, or find the right page in the book.">
+<link rel="icon" href="./box.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./workbench.css">
+<script defer src="./guide.js"></script><script defer src="./draw.js"></script><script defer src="./app.js"></script>
+</head>
+<body id="home">
+<a class="skip" href="#kit">Skip to the tool index</a>
+<div class="wrap">
+<header><a href="https://neat.industries/" aria-label="Neat Industries home"><img class="brand" src="./neat.webp" width="88" height="59" alt="neat. industries"></a>
+<nav aria-label="Workbench"><a href="#kit">The kit</a><a href="#practice">Practice</a><a href="#read">The book</a><button class="saved" id="saved"><span aria-hidden="true">☆</span> Saved <b>0</b></button></nav></header>
+<main>
+<section class="hero" aria-labelledby="welcome">
+<div><div class="eyebrow">Locksport field guide</div>
+<h1 id="welcome">Donnovin’s<br>Workbench<span>.</span></h1>
+<p class="greet">Merry Christmas, Donnovin.</p>
+<p>You got a box full of tiny metal things. Here’s what each one does, how to use it, and why you have so many little wrenches.</p>
+<div class="actions"><a class="button" href="#kit">Find a tool</a><a class="inline" href="#first">Try your first pin</a></div></div>
+<a class="heroart" href="#box" aria-label="Explore your Husky toolbox"><img src="./box.svg" width="570" height="424" alt="An open army green toolbox with a pair of picks, a brass padlock and a red American Lock."></a>
+</section>
+<noscript>Enable JavaScript for the searchable guide. <a href="https://covertinstruments.com/pages/videos">Visit the Covert Instruments video library</a>.</noscript>
+<section id="kit" aria-labelledby="indexTitle">
+<div class="indexHead"><h2 id="indexTitle">The kit<span>.</span></h2>
+<label class="search"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7.25"/><path d="m15 15 7 7"/></svg><input type="search" id="q" placeholder="Try “wavy” or “red lock”" aria-label="Find a tool by name, shape, color or job" autocapitalize="off" autocomplete="off" enterkeyhint="search"><kbd>/</kbd></label></div>
+<div class="strip"><div class="filters" role="group" aria-label="Filter by type" id="filters"></div><span class="mono" id="count" aria-live="polite"></span></div>
+<div id="results" class="grid"></div>
+<div id="pager"></div>
+</section>
+<section id="practice" class="chapter" aria-labelledby="practiceTitle">
+<div class="eyebrow">Practice bench</div>
+<div class="practiceTop"><h2 id="practiceTitle">One pin at a time<span>.</span></h2><a class="inline" href="#first">Try the interactive lock</a></div>
+<p class="rule"><strong>House rule.</strong> Only practice on loose locks you own that aren’t securing anything. Leave installed locks and equipment safety locks alone.</p>
+<div id="progress"></div>
+<p class="footnote" id="storage"></p>
+</section>
+<section id="read" class="chapter reading" aria-labelledby="bookTitle">
+<div><div class="eyebrow">From the bookshelf</div>
+<h2 id="bookTitle">Dog-ear these<span>.</span></h2><p class="intro"><strong>Practical Lock Picking</strong> by Deviant Ollam<br>First edition, 2010 · ISBN 9781597496117</p>
+<p>Start with the question you have. The numbers are the opening pages of each section in your paperback. Tap a page to check the Google Books preview. Some pages are print only.</p><div class="actions"><a href="#book" class="button">Open book guide</a><a class="inline" href="https://www.youtube.com/watch?v=IQ6QzsRKpQU" target="_blank" rel="noopener noreferrer">Watch Ollam’s talk</a></div></div>
+<div id="chapters"></div>
+</section>
+</main>
+<footer><a href="https://neat.industries/"><img class="brand" src="./neat.webp" alt="Neat Industries" width="74" height="50"></a><span class="mono">Made for Donnovin · Christmas 2026</span><a class="inline" href="#home">Back to top</a></footer>
+</div>
+<dialog id="detail" aria-labelledby="dialogTitle">
+<div class="bar"><button id="previous" hidden>Back</button><div class="eyebrow" id="type"></div><button id="close" aria-label="Close guide"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button></div>
+<div class="reader" id="reader"></div>
+</dialog>
+</body>
+</html>
