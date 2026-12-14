@@ -10,6 +10,10 @@ Joe's personal site, https://neat.industries. Claude has engineering control (Jo
   `neat-industries-web`), directory `./public`.
 - Deploys automatically on push to `main` (Cloudflare connected to this GitHub repo).
   Don't hand Joe dashboard steps for routine changes: edit, commit, push.
+- The repo is public (Joe, 2026-12-14). `main` has a ruleset ("Protect main"): pull request with
+  1 approval, no force pushes or deletion; repository admins bypass, which covers Claude's pushes.
+  ChatGPT/Codex works by pull request; review its PRs against `AGENTS.md` before Joe approves.
+- Static assets ignore Range requests, so video must load in full (see `AGENTS.md`).
 - `html_handling: auto-trailing-slash` — `public/remote-brain/index.html` serves at `/remote-brain/`.
 
 ## Layout
