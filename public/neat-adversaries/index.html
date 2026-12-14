@@ -29,6 +29,11 @@
 .proof{border-top:2px solid var(--ink);padding:2.8rem 0 3.2rem;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem)}h2{font-size:clamp(2rem,3.7vw,3.2rem);line-height:1.04;letter-spacing:-.045em;margin-top:1rem;text-wrap:balance}.proof p{font-size:1.13rem;line-height:1.5;max-width:34em;text-wrap:pretty}.proof p+p{margin-top:.8rem}.proof .links{margin-top:1.25rem}footer{border-top:2px solid var(--ink);padding:1.5rem 0 2.5rem;gap:1rem}footer .brand img{width:4.5rem}.fine{font:500 .8rem/1.5 var(--mono);color:var(--muted);text-align:right}
 @media(max-width:760px){.wrap{max-width:34rem}header{padding:.84rem 0}.brand img{width:4.35rem}nav{gap:1rem;font-size:.95rem}.hero{grid-template-columns:1fr;gap:1.6rem;padding:2rem 0}.hero-art{width:100%;max-width:28rem;justify-self:center}h1{font-size:clamp(3rem,10vw,4.6rem)}.proof{grid-template-columns:1fr;gap:1rem;padding:2rem 0 2.5rem}.proof p{font-size:1.05rem}footer{align-items:flex-start}.fine{font-size:.75rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.film{border-top:2px solid var(--ink);padding:2.8rem 0 3.2rem;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}.film p{font-size:1.13rem;line-height:1.5;max-width:30em;margin-top:.2rem}.film h2{margin-bottom:.6rem}
+.film-poster{position:relative;display:block;width:100%;padding:0;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#f6f3eb;cursor:pointer;aspect-ratio:16/9}.film-poster img{width:100%;height:100%;object-fit:cover;transition:transform .25s}.film-poster:hover img{transform:scale(1.03)}
+.film-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#141410;box-shadow:0 4px 0 var(--accent)}.film-play::after{content:"";position:absolute;left:30px;top:23px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #fff}
+.film .button{font:inherit;font-weight:600;cursor:pointer}
+@media(max-width:760px){.film{grid-template-columns:1fr;gap:1.2rem;padding:2rem 0 2.5rem}.film p{font-size:1.05rem}.film-play{width:62px;height:62px;margin:-31px 0 0 -31px}.film-play::after{left:24px;top:18px;border-width:13px 0 13px 21px}}
 </style>
 <link rel="stylesheet" href="/assets/theme.css">
 </head>
@@ -50,6 +55,7 @@
 </div>
 <figure class="hero-art"><img src="assets/glove.webp" width="1000" height="1000" alt="Playful orange boxing-glove emblem with neat. on its wrist label and ADVERSARIES below" fetchpriority="high"></figure>
 </section>
+<section class="film" aria-labelledby="film-title"><button type="button" class="film-poster" data-film="film/adversaries-film.mp4" data-poster="film/poster.webp" data-title="neat.adversaries" aria-label="Play the neat.adversaries video, 40 seconds"><img src="film/poster.webp" width="1280" height="720" alt="" loading="lazy"><span class="film-play" aria-hidden="true"></span></button><div><span class="eyebrow">Watch / 0:40</span><h2 id="film-title">How a round works<em>.</em></h2><p>One idea, three AIs, sealed envelopes. Then all three open at once and I make the call.</p><div class="links"><button type="button" class="button" data-film="film/adversaries-film.mp4" data-poster="film/poster.webp" data-title="neat.adversaries">Play the video</button></div></div></section>
 <section class="proof" id="proof" aria-labelledby="proof-title">
 <div><span class="eyebrow">Workshop 002 / Proof of concept</span><h2 id="proof-title">Claude built it. ChatGPT and Gemini broke it<em>.</em></h2></div>
 <div><p>Both AIs independently found the same bug in the workshop’s own code. Each also caught things the other missed.</p><p>Claude fixed it. They reviewed the fix and found another gap. Fixed again. v0.2 accepted.</p><div class="links"><a class="text-link" href="https://github.com/probablyjustJoe/neat-adversaries">View the code ↗</a></div></div>
@@ -57,5 +63,6 @@
 </main>
 <footer><a class="brand" href="/" aria-label="neat.industries home"><img src="/remote-brain/assets/neat-industries.webp" width="650" height="439" alt="neat. industries"></a><p class="fine">A personal project, not a commercial product.<br>December 2026</p></footer>
 </div>
+<script defer src="/assets/film.js"></script>
 </body>
 </html>
