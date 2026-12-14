@@ -37,3 +37,13 @@ body:has(#ni-reel[open]){overflow:hidden}
 @media(max-width:373px){#ni-watch small{display:none}#ni-watch{padding:11px 9px}}
 @media(max-height:440px) and (orientation:landscape){#ni-reel{width:min(95vw,calc((100dvh - 65px) * 1.778))}#ni-reel .ni-head{padding:4px 13px}#ni-reel video{max-height:calc(95dvh - 50px)}}
 #ni-reel #ni-loading{position:absolute;right:4%;bottom:5%;padding:8px 14px;background:#161612;color:#fffdf7;border-radius:6px;font:bold .86rem/1.4 ui-monospace,Menlo,monospace}
+
+/* Preserve the poster, video, and play controls in their original colors. */
+[data-theme=night] #ni-reel{background:var(--paper);color:var(--ink);border-color:var(--line);box-shadow:5px 5px 0 #0d0d12}
+[data-theme=night] #ni-reel :is(.ni-head,.ni-row,li){border-color:var(--edge)}
+[data-theme=night] #ni-reel button{color:var(--ink)}
+[data-theme=night] #ni-reel :is(#ni-close,select){color:var(--ink);background:var(--surface);border-color:var(--line)}
+[data-theme=night] #ni-reel #ni-close:hover{background:#ffbe36;color:#161612}
+[data-theme=night] #ni-watch{border-color:var(--ink)}
+[data-theme=night] #ni-reel #ni-issue{color:#161612}
+[data-theme=night] #ni-reel :is(button,select):focus-visible,[data-theme=night] #ni-watch:focus-visible{outline-color:var(--signal)}
