@@ -18,8 +18,9 @@ Joe's personal site, https://neat.industries. This file is for any AI agent work
   `html_handling: auto-trailing-slash`, so `public/locksport/index.html` serves at `/locksport/`).
 - Static assets ignore HTTP Range requests (they return 200 with the full file, not 206).
   Safari can't seek a video served that way, so a page that plays video must load the whole file
-  into a blob first (see `public/locksport/film/player.js`, `data-full-file`). Keep each file
-  under 25 MiB.
+  into a blob first. For a new video use `/assets/film.js` (any element with `data-film="URL"`,
+  optional `data-poster` and `data-title`): it loads the whole file, plays once and closes the
+  player when the film ends. Keep each file under 25 MiB, smaller where you can.
 - No new services, trackers, video platforms or build tooling without Joe asking for them.
 
 ## Content rules (Joe's)
