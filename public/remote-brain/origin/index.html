@@ -1,5 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f3ef">
+<script src="/assets/theme.js"></script>
+
 <title>Remote Brain: the origin story — neat.industries</title>
 <meta name="description" content="How Remote Brain started: 1,039 days of copy-and-paste, save points and experiments before it had a name.">
 <meta property="og:title" content="Remote Brain: the origin story">
@@ -100,10 +103,31 @@ h3{font-weight:800;letter-spacing:-.02em}
 .bdays .panel:nth-child(2){background:#fff}
 footer{border-top:2px solid var(--ink)}
 @media(max-width:680px){.brand{height:44px}.mast nav{gap:16px;font-size:14px}}
-</style></head>
+
+/* Keep the illustrated panels legible on dark paper. */
+:root[data-theme=night]{--pink:#512e29;--yellow:#383844}
+[data-theme=night] :is(.panel,.stats,blockquote){background:var(--surface)}
+[data-theme=night] .bdays .panel:nth-child(2){background:var(--surface)}
+[data-theme=night] .button:not(.ghost),[data-theme=night] .button.ghost:hover{background:var(--ink);color:var(--paper)}
+[data-theme=night] .button:not(.ghost):hover{background:var(--signal)}
+[data-theme=night] .hero img{padding:8%;background:#f9cfdb;border:2px solid var(--ink);border-radius:18px}
+[data-theme=night] :is(.example pre,.rule){background:#0d0d13;color:var(--ink);border:1px solid var(--edge)}
+@media(max-width:450px){.mast{gap:8px}.mast nav{font-size:clamp(12px,3.5vw,14px);gap:clamp(8px,3.2vw,14px)}}
+
+[data-theme=night] .era.night{background:#101016;color:var(--ink)}
+[data-theme=night] .era.night blockquote{background:var(--surface);color:var(--ink)}
+[data-theme=night] .era.night .clock{color:var(--signal)}
+.shelf{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center;margin-top:22px}
+@media(max-width:490px){.shelf{grid-template-columns:1fr}.shelf img{width:140px}}
+@media(min-width:821px) and (max-width:1116px){.era.night{margin:0 -24px;padding:32px 24px}}
+</style><link rel="stylesheet" href="/assets/theme.css">
+</head>
 <body><main class="wrap">
-<header class="mast"><a href="https://neat.industries/" aria-label="neat industries home"><img class="brand" src="../assets/neat-industries.webp" alt="neat. industries"></a>
-<nav aria-label="Page navigation"><a href="#birthdays">Three birthdays</a><a href="#eras">The timeline</a><a href="../">Remote Brain</a></nav></header>
+<header class="mast"><a href="/" aria-label="neat industries home"><img class="brand" src="../assets/neat-industries.webp" alt="neat. industries"></a>
+<nav aria-label="Page navigation"><a href="#birthdays">Three birthdays</a><a href="#eras">The timeline</a><a href="../">Remote Brain</a>
+<button type="button" class="theme-switch" data-theme-toggle aria-label="After-hours mode" aria-pressed="false">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20.8 14.3A9.3 9.3 0 0 1 9.4 3.1a9.1 9.1 0 1 0 11.4 11.2ZM17 3v5m-2.5-2.5h5"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M20 4l-1.5 1.5m-13 13L4 20"/></g></svg></button>
+</nav></header>
 
 <div class="hero">
 <div><span class="eyebrow tag">The origin story</span>
@@ -146,7 +170,7 @@ footer{border-top:2px solid var(--ink)}
 <div><div class="era-head"><span class="num">02</span><h2>Memory moves in. I build shelves.</h2></div>
 <p class="lead">Then ChatGPT got a memory of its own. I tried to make it useful: a deliberate profile, then everything about my stores. When that wasn't enough structure, I invented some.</p>
 <blockquote>"Let's utilize your memory feature and see if we can find some useful applications for it."<cite>May 21, 2024</cite></blockquote>
-<div class="panel" style="display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center;margin-top:22px"><img src="assets/era-myshelf.webp" loading="lazy" alt="A pink brain sitting on a shelf of labeled storage boxes"><div><span class="eyebrow">MyShelf · Nov 24, 2024</span><h3>A shelf system for my whole life.</h3><p>An assistant named Nova ran "Organize My Life": boxes and sub-boxes, search, task tracking. My first command was to create a Work box. Today Remote Brain has a <code>work/</code> folder.</p></div></div>
+<div class="panel shelf"><img src="assets/era-myshelf.webp" loading="lazy" alt="A pink brain sitting on a shelf of labeled storage boxes"><div><span class="eyebrow">MyShelf · Nov 24, 2024</span><h3>A shelf system for my whole life.</h3><p>An assistant named Nova ran "Organize My Life": boxes and sub-boxes, search, task tracking. My first command was to create a Work box. Today Remote Brain has a <code>work/</code> folder.</p></div></div>
 <ul class="marks">
 <li><time>May 21, 2024</time>Build a profile in ChatGPT's new memory, one question at a time.</li>
 <li><time>Nov 15, 2024</time>"It would be incredible if I could have you remember everything about each store."</li>

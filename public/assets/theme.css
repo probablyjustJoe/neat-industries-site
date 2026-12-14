@@ -1,0 +1,42 @@
+/* Shared paper, ink and switch for every project. Keep artwork in its own palette. */
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --paper: #191921;
+  --ink: #faf6e9;
+  --accent: #ff7138;
+  --orange: var(--accent);
+  --muted: #d6d3ce;
+  --line: #dedbd2;
+  --surface: #252530;
+  --edge: #656574;
+  --signal: #ff9866;
+  background-color: var(--paper);
+}
+:root[data-theme="night"] :is(img.brand,.brand img) {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+header nav { align-items: center; }
+button.theme-switch {
+  display: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0 -9px 0 -7px;
+  padding: 0;
+  place-items: center;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+[data-theme] button.theme-switch { display: grid; }
+.theme-switch svg { width: 23px; height: 23px; }
+.theme-switch:hover svg { color: var(--signal, #b53803); transform: rotate(-12deg); }
+.theme-switch:focus-visible { outline: 3px solid var(--signal, #b53803); outline-offset: 1px; }
+.theme-switch .sun, [data-theme="night"] .theme-switch .moon { display: none; }
+[data-theme="night"] .theme-switch .sun { display: block; }
+@media (max-width: 680px) {
+  .theme-switch svg { width: 21px; height: 21px; }
+}

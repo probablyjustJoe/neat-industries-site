@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f3ef">
+<script src="/assets/theme.js"></script>
+
 <title>neat. objects — So I built the monument.</title>
 <meta name="description" content="3D-printed chains and busts from the Kendrick–Drake era. Concept to print to Hersheypark, where Mustard signed one. Not for sale.">
 <link rel="canonical" href="https://neat.industries/neat-objects/">
@@ -87,13 +90,23 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:28px 0 40px;m
 .ch h2{font-size:38px}.quote{font-size:30px}
 .credits{grid-template-columns:1fr}.credits div{border-left:0!important;border-top:2px solid var(--line)}.credits div:first-child{border-top:0}
 footer{flex-direction:column}}
+
+[data-theme=night] .mark{filter:invert(1);mix-blend-mode:screen}
+[data-theme=night] :is(.frame,.lyric,.quote,.credits){background:var(--surface)}
+[data-theme=night] :is(.nfs,.back){color:var(--paper)}
+[data-theme=night] .back:hover{background:var(--signal)}
+@media(max-width:430px){header{gap:8px}nav{font-size:clamp(13px,4vw,15px);gap:clamp(8px,3.2vw,14px)}}
 </style>
+<link rel="stylesheet" href="/assets/theme.css">
 </head>
 <body>
 <div class="wrap">
 <header>
 <a href="/" aria-label="neat.industries home"><img class="brand" src="/remote-brain/assets/neat-industries.webp" width="650" height="439" alt="neat. industries"></a>
-<nav aria-label="Main"><a href="/#projects">Projects</a><a href="/#about">About</a><a href="/#connect">Connect</a></nav>
+<nav aria-label="Main"><a href="/#projects">Projects</a><a href="/#about">About</a><a href="/#connect">Connect</a>
+<button type="button" class="theme-switch" data-theme-toggle aria-label="After-hours mode" aria-pressed="false">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20.8 14.3A9.3 9.3 0 0 1 9.4 3.1a9.1 9.1 0 1 0 11.4 11.2ZM17 3v5m-2.5-2.5h5"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M20 4l-1.5 1.5m-13 13L4 20"/></g></svg></button>
+</nav>
 </header>
 
 <section class="hero">
