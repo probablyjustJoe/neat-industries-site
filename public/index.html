@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>neat.industries — Ideas worth exploring.</title>
-<meta name="description" content="Personal projects, experiments, and things worth figuring out. Explore Remote Brain: an experiment in persistent AI context and human-governed memory.">
+<title>neat.industries — Made after the kids are asleep.</title>
+<meta name="description" content="Joe’s after-hours projects. A game for JJ, a mustard necklace, shared AI memory, and a field guide to locksport.">
+
 <link rel="canonical" href="https://neat.industries/">
-<meta property="og:title" content="neat.industries — Ideas worth exploring.">
-<meta property="og:description" content="Personal projects, experiments, and things worth figuring out.">
+<meta property="og:title" content="neat.industries — Made after the kids are asleep.">
+<meta property="og:description" content="A Game Boy game for JJ, a mustard necklace, shared AI memory and a locksport workbench.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://neat.industries/">
 <meta property="og:image" content="https://neat.industries/assets/social-v2.jpg">
@@ -17,128 +18,297 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://neat.industries/assets/social-v2.jpg">
 <meta name="twitter:site" content="@neatXindustries">
+<meta name="theme-color" content="#f6f5ef">
+<script src="/assets/theme.js"></script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='12' width='64' height='64' fill='%23f14c0a'/%3E%3Ctext x='7' y='49' font-family='Arial' font-weight='900' font-size='56'%3En.%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family=archivo:400,600,800|archivo-narrow:700|ibm-plex-mono:500,600&display=swap">
+<script>
+try {
+  if (localStorage.getItem('neat.home.view') === 'list') document.documentElement.dataset.view = 'list';
+} catch {}
+</script>
 <style>
-:root{--paper:#f4f3ef;--ink:#141412;--orange:#e04400;--muted:#55534c;--line:#141412;--panel:#ebe9e3}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
-header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0 18px;border-bottom:2px solid var(--line)}
-.brand{display:block;height:58px;width:auto}
-nav{display:flex;gap:30px;font-weight:600;font-size:17px}
-nav a{text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
-nav a:hover{border-color:var(--ink)}nav a.on{border-color:var(--orange)}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:48px 0 28px}
-.kicker{display:flex;align-items:center;gap:12px;margin:0 0 26px;font-size:15px;font-weight:500}
-.kicker:before{content:"";width:13px;height:13px;background:var(--orange)}
-h1{margin:0 0 26px;font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif;font-weight:700;font-size:clamp(56px,7.6vw,96px);line-height:.92;letter-spacing:-.015em;text-transform:uppercase}
-.lede{margin:0;font-size:19px;line-height:1.5;color:var(--muted)}
-.photo{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:50% 22%;border-radius:18px;background:#222}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--line);border-radius:14px;margin:8px 0 44px}
-.strip>div{padding:14px 34px 16px;border-left:2px solid var(--line)}.strip>div:first-child{border-left:0}
-.strip .label{display:block;font-size:13px;margin-bottom:4px}
-.strip strong{font-size:30px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
-.dot{width:16px;height:16px;border-radius:50%;background:var(--orange);flex:none}
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 18px;font-size:15px;font-weight:600}
-.sec-head .t{display:flex;align-items:center;gap:12px}.sec-head .t:before{content:"";width:13px;height:13px;background:var(--orange)}
-.cards{display:grid;gap:24px;margin-bottom:56px}
-.card{display:grid;grid-template-columns:300px 1fr 300px;align-items:stretch;border:2px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;background:#fff;transition:transform .15s ease,box-shadow .15s ease}
-.card:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--ink)}
-.art{width:100%;height:auto;align-self:center;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);display:flex;align-items:center;justify-content:center;aspect-ratio:16/11}
-.art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.art.logo img{width:auto;height:88%;object-fit:contain}
-.body{padding:10px 30px;border-right:2px solid var(--line);margin:10px 0;display:flex;flex-direction:column;justify-content:center}
-.pn{font-size:15px;font-weight:500;margin:0 0 6px}
-.card h2{margin:0 0 8px;font-size:38px;font-weight:800;letter-spacing:-.025em;line-height:1.05}
-.tag{margin:0 0 10px;font-size:18px;font-weight:600}
-.desc{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
-.meta{padding:16px 0 16px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.state{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600}
-.state .dot{width:13px;height:13px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{border:2px solid var(--line);border-radius:10px;padding:5px 11px;font-size:13px;font-weight:600}
-.about{display:grid;grid-template-columns:1.25fr auto 1fr;gap:44px;align-items:center;padding:34px 0;border-top:2px solid var(--line)}
-.about h2{margin:0;font-size:32px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
-.about .rule{width:2px;align-self:stretch;background:var(--line)}
-.about p{margin:0;font-size:17px;line-height:1.55}
-.connect{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:34px 0 48px;border-top:2px solid var(--line)}
-.connect h2{margin:0 0 4px;font-size:28px;font-weight:800;letter-spacing:-.02em}
-.connect p{margin:0;color:var(--muted);font-size:16px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;background:var(--ink);color:#fff;box-shadow:inset 0 -4px 0 var(--orange);text-decoration:none;font-weight:600;font-size:14px}
-.btn:hover{background:#000}
-footer{display:flex;justify-content:space-between;gap:16px;padding:0 0 40px;font-size:13px;color:var(--muted)}
-@media (max-width:980px){.card{grid-template-columns:240px 1fr}.meta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;padding:14px 6px 4px;border-top:2px solid var(--line);margin-top:10px}.body{border-right:0}}
-@media (max-width:760px){
-.wrap{padding:0 18px}.brand{height:44px}nav{gap:18px;font-size:15px}
-.hero{grid-template-columns:1fr;gap:28px;padding-top:32px}
-.strip{display:none}
-.sec-head{flex-direction:column;gap:4px}
-.card{grid-template-columns:1fr}.body{padding:18px 6px 6px;margin:0}
-.about{grid-template-columns:1fr;gap:16px}.about .rule{display:none}
-footer{flex-direction:column}}
+:root{--paper:#f6f5ef;--ink:#141410;--accent:#f04b0b;--secondary:#4a4943;--faint:#c1c0b8;--signal:#b53803;--mono:"IBM Plex Mono",ui-monospace,monospace;--display:"Archivo Narrow","Arial Narrow",Arial,sans-serif;scroll-behavior:smooth;background:var(--paper);color:var(--ink);font-family:Archivo,Arial,Helvetica,sans-serif}
+:root[data-theme=night]{--secondary:var(--muted);--faint:#585866}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{-webkit-font-smoothing:antialiased;overflow-x:clip}
+a,button{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{cursor:pointer;font:inherit;border:0;background:none;padding:0}
+img,svg{display:block}
+button:focus-visible,a:focus-visible{outline:3px solid var(--signal);outline-offset:5px}
+::selection{background:#ffb333;color:#151510}
+.wrap{margin:0 auto;width:min(90%,72rem)}
+header,nav,.bar,.switch,.switch button,footer,.say{display:flex;align-items:center}
+header,.bar,footer{justify-content:space-between}
+header{padding:1.18rem 0 1.02rem;border-bottom:2px solid}
+.brand img{width:5.55rem;height:auto;mix-blend-mode:multiply}
+nav{gap:clamp(1.2rem,2.7vw,2.3rem);font-size:1.06rem;font-weight:600;letter-spacing:-.02em}
+nav a{position:relative;padding:.8rem 0}
+nav a::after{content:'';position:absolute;bottom:4px;left:0;width:100%;height:3px;transform:scaleX(0);background:var(--accent);transform-origin:left;transition:transform .2s}
+nav a:is(.current,:hover,:focus-visible)::after{transform:scaleX(1)}
+.hero{display:grid;grid-template-columns:48% 52%;align-items:center;padding:clamp(2rem,3.2vw,2.85rem) 0 clamp(2rem,3.4vw,3.15rem)}
+h1{font:700 min(7.6vw,6.08rem)/.9 var(--display);letter-spacing:-.016em;text-transform:uppercase;-webkit-text-stroke:.012em}
+h1 .row{display:block;white-space:nowrap;width:max-content;transform:scaleX(var(--stretch,1));transform-origin:left}
+em{color:var(--accent);font-style:normal}
+.sleep{margin-left:.22em;width:1.03em;display:inline-block;vertical-align:top;transform:translateY(.065em);color:var(--accent);overflow:visible}
+.intro p{max-width:22em;font-size:clamp(1.1rem,1.64vw,1.32rem);line-height:1.42;letter-spacing:-.018em;margin-top:1.5rem;text-wrap:pretty}
+.scene{position:relative;isolation:isolate;aspect-ratio:3/2}
+.scene>img,.map{width:100%;height:auto}
+.map{position:absolute;left:0;top:0;z-index:1;overflow:visible}
+.map .hot{cursor:pointer;fill:transparent;stroke:none;outline:0}
+.map .hit{fill:transparent;stroke:none}
+.map .hot:focus-visible .hit{stroke:var(--signal);stroke-width:9px;stroke-dasharray:14 13;stroke-linecap:round;stroke-linejoin:round}
+.hint{pointer-events:none;position:absolute;z-index:2;width:max-content;background:var(--ink);color:var(--paper);padding:.52rem .84rem;border-radius:6px;font:600 .87rem/1.3 var(--mono);transform:translate(-50%,0) rotate(-3deg);opacity:0;transition:opacity .14s,transform .2s}
+.hint.on{opacity:1;transform:translate(-50%,-14%) rotate(-3deg)}
+.note{color:var(--ink);pointer-events:none}
+.note .detail{stroke:var(--accent)}
+[data-theme=night] .scene::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse closest-side,rgba(249,182,79,.27),transparent);transform:translate(-8%,0) scale(1.24,1.18)}
+[data-theme=night] .scene img{filter:drop-shadow(0 0 1px #ffe3a2)}
+.sparkles{opacity:0;transition:opacity .36s}
+[data-theme=night] .sparkles{opacity:1}
+#projects,#about,#connect{scroll-margin-top:1.2rem}
+.bar{border-top:2px solid;padding:1.48rem 0 1.32rem;gap:1rem}
+h2{font-weight:800;letter-spacing:-.05em;font-size:clamp(1.9rem,3vw,2.48rem);line-height:1.08}
+.switch{gap:1.5rem}
+.switch button{font-weight:600;font-size:1rem;gap:.5rem;line-height:1;min-height:2.75rem;color:var(--secondary);letter-spacing:-.02em}
+.switch svg{width:1.15rem;fill:currentColor}
+.switch button[aria-pressed=true]{color:var(--ink)}
+.switch button[aria-pressed=true] svg,.switch button:hover svg{color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,1.65vw,1.5rem);padding-bottom:clamp(2.6rem,5.4vw,4.8rem)}
+.card{display:flex;flex-direction:column;gap:1.17rem}
+.art{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.12;width:100%;border:2px solid #141410;border-radius:14px;background:#cde7f6;transition:transform .2s,box-shadow .2s}
+[data-theme=night] .art{border-color:#f3eddc}
+.art>img{height:100%;width:100%;position:absolute;object-fit:contain;transition:transform .34s}
+.jj .art{background:#82caff url(/jj-adventure/assets/park.webp) 59% 50%/auto 104% no-repeat;image-rendering:pixelated;transition:background-position 1.45s cubic-bezier(.21,.62,.32,1),transform .2s,box-shadow .2s}
+.jj .art>img{height:73%;width:auto;bottom:10%;left:50%;transform:translateX(-50%);filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
+.jj .art:before{content:'';position:absolute;width:42%;height:6%;background:#33265788;border-radius:100%;bottom:9%}
+.objects .art{background:#ffefd8}
+.objects .art>img{width:auto;max-width:none;top:0;transform-origin:50% 1%}
+.brain .art{background:#f9cfdb}
+.brain .art>img{height:80%;width:85%}
+.locks .art{background:#dce8bb}
+.locks .art>img{width:93%;height:93%}
+.meta{color:var(--secondary);font:500 .8rem/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+h3{font-size:clamp(1.375rem,2.05vw,1.7rem);letter-spacing:-.045em;line-height:1.12;margin:.4rem 0 .55rem;font-weight:800;transition:color .18s}
+.desc{font-size:1.055rem;line-height:1.45;letter-spacing:-.012em;color:var(--secondary);text-wrap:pretty}
+@keyframes hop{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-8%)}}
+@keyframes swing{0%,100%{transform:rotate(0)}22%{transform:rotate(9deg)}50%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
+@media(hover:hover){
+.card:hover h3{color:var(--signal)}
+.card:hover .art{transform:translateY(-4px);box-shadow:0 5px var(--ink)}
+.jj:hover .art{background-position:84% 50%}
+.jj:hover .art>img{animation:hop .37s ease 2}
+.objects:hover .art>img{animation:swing 1.25s ease}
+.brain:hover .art>img{transform:scale(1.065) rotate(-4deg)}
+.locks:hover .art>img{transform:scale(1.065) rotate(4deg)}
+}
+[data-view=list] .cards{grid-template-columns:1fr;gap:0}
+[data-view=list] .card{display:grid;grid-template-columns:6rem 1fr;align-items:center;gap:1.5rem;border-top:1px solid var(--faint);padding:1rem 0}
+[data-view=list] .art{border-radius:9px}
+[data-view=list] .copy{display:grid;grid-template-columns:35% 1fr;align-items:center;grid-template-rows:auto auto;gap:.25rem 1rem}
+[data-view=list] .meta{align-self:end}
+[data-view=list] h3{margin:0;align-self:start}
+[data-view=list] .desc{grid-area:1/2/3/3}
+.about{border-top:2px solid;display:grid;grid-template-columns:1fr 1.06fr;gap:2.2rem;padding:3.5rem 0;align-items:center}
+.about h2{font-size:clamp(2.1rem,3.45vw,3rem);margin-bottom:1.25rem;text-wrap:balance}
+.proofs{position:relative;width:100%;max-width:32rem;justify-self:end;display:flex;align-items:center;justify-content:center;padding:.9rem 0}
+.shot{padding:2% 2% 1.9%;background:#fffef8;color:#141410;border:1.6px solid #141410;width:45%;box-shadow:0 3px 0 #17120f;transform:rotate(-6deg);transition:transform .27s;position:relative}
+.shot+.shot{margin-left:-3%;transform:rotate(7deg)}
+.shot img{width:100%;height:auto;aspect-ratio:1.18;object-fit:cover;object-position:50% 15%;border:1px solid #141410}
+.shot+.shot img{object-position:50% 65%}
+.shot span{display:block;font:600 .81rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.055em;padding:.69rem 0 .1rem;text-align:center}
+.shot:before{content:'';position:absolute;left:30%;top:-5%;width:36%;height:11%;background:#ffce70dc;transform:rotate(3deg);clip-path:polygon(2% 0,100% 0,98% 20%,100% 40%,98% 60%,100% 80%,98% 100%,0 100%,2% 80%,0% 60%,2% 40%,0% 20%)}
+.shot+.shot:before{transform:rotate(-6deg)}
+.shot:is(:hover,:focus-visible){transform:rotate(0) translateY(-5%) scale(1.05);z-index:1}
+@media(max-width:760px){.proofs{margin-top:.8rem;justify-self:center}.shot{width:47%}.shot span{font-size:.75rem;padding:.6rem 0 .2rem}.about h2{margin-bottom:.8rem}}
+
+.about p{font-size:1.18rem;line-height:1.5;max-width:31em;letter-spacing:-.015em;text-wrap:pretty}
+footer{border-top:2px solid;padding:2rem 0 3rem;gap:2rem}
+footer .brand img{width:4.5rem}
+.say{gap:1.45rem}
+.say b{font-size:1.35rem;letter-spacing:-.035em;font-weight:800}
+.say a{font-weight:600;padding:.93rem 1.3rem;background:var(--ink);color:var(--paper);border-radius:9px;box-shadow:0 4px var(--accent)}
+.say a:hover{transform:translateY(-2px)}
+@media(max-width:960px){
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.3rem}
+.art{aspect-ratio:1.32}
+h3{font-size:1.55rem}
+.intro p{max-width:18em;margin-top:1.1rem}
+.hero{grid-template-columns:49% 51%}
+.about{padding:2.7rem 0}
+.about p{font-size:1.06rem}
+}
+@media(max-width:760px){
+.wrap{width:90%;max-width:34rem}
+header{padding:.84rem 0}
+.brand img{width:4.35rem}
+nav{gap:clamp(.92rem,4.8vw,1.55rem);font-size:.98rem}
+.hero{grid-template-columns:100%;padding:2rem 0 1.6rem;gap:1.15rem}
+h1{font-size:min(14vw,5.25rem);line-height:.91}
+.intro p{font-size:clamp(1.06rem,4.5vw,1.22rem);margin-top:1rem;max-width:24em}
+.scene{max-width:30rem;width:100%;justify-self:center}
+.bar{padding:.88rem 0 .98rem;gap:.4rem}
+h2{font-size:clamp(1.52rem,6.6vw,2rem)}
+.switch{gap:.12rem}
+.switch button{width:2.75rem;justify-content:center}
+.switch svg{width:1.28rem}
+.switch button span{clip-path:inset(50%);position:absolute;height:1px;width:1px;overflow:hidden}
+.switch button:last-child{margin-right:-.63rem}
+.cards{gap:1.78rem .9rem}
+.art{aspect-ratio:1.09;border-radius:10px}
+.card{gap:.85rem}
+.meta{font-size:.75rem}
+h3{font-size:clamp(1.2rem,5vw,1.48rem);letter-spacing:-.045em;margin:.28rem 0 .4rem}
+.desc{font-size:1rem;line-height:1.38}
+[data-view=list] .card{gap:1.1rem;grid-template-columns:23% 1fr;padding:1.15rem 0}
+[data-view=list] .copy{display:block}
+[data-view=list] h3{margin:.25rem 0}
+.about{grid-template-columns:1fr;gap:1rem;padding:2.1rem 0}
+.about h2{font-size:2rem}
+footer{padding:1.5rem 0 2.5rem;gap:.75rem}
+.say{flex-direction:column;align-items:flex-end;gap:.6rem}
+.say b{font-size:1.125rem}
+.say a{font-size:1rem;padding:.8rem 1rem}
+}
+@media(max-width:370px){
+nav{gap:clamp(.48rem,3.4vw,.81rem);font-size:clamp(.82rem,4.3vw,.9rem)}
+.brand img{width:3.7rem}
+.wrap{width:91%}
+.cards{gap:1.65rem .72rem}
+.bar h2{font-size:1.35rem}
+h3{font-size:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
 </style>
+<link rel="stylesheet" href="/assets/theme.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="top">
 <header>
-<a href="/" aria-label="neat.industries home"><img class="brand" src="/remote-brain/assets/neat-industries.webp" width="650" height="439" alt="neat. industries"></a>
-<nav aria-label="Main"><a class="on" href="#projects">Projects</a><a href="#about">About</a><a href="#connect">Connect</a></nav>
+<a href="#top" aria-label="neat.industries home" class="brand"><img src="/remote-brain/assets/neat-industries.webp" width="650" height="439" alt="neat. industries"></a>
+<nav aria-label="Main">
+<a class="current" href="#projects">Projects</a>
+<a href="#about">About</a>
+<a href="#connect">Connect</a>
+
+
+<button type="button" class="theme-switch" data-theme-toggle aria-label="After-hours mode" aria-pressed="false">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20.8 14.3A9.3 9.3 0 0 1 9.4 3.1a9.1 9.1 0 1 0 11.4 11.2ZM17 3v5m-2.5-2.5h5"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M20 4l-1.5 1.5m-13 13L4 20"/></g></svg></button>
+</nav>
 </header>
-
-<section class="hero">
-<div>
-<p class="kicker mono">Made after the kids are asleep</p>
-<h1>Ideas worth exploring.</h1>
-<p class="lede">Personal projects. Experiments. Things worth figuring out.</p>
+<main>
+<section class="hero" aria-label="Introduction">
+<div class="intro">
+<h1><span class="row">Made after</span> <span class="row">the kids are</span> <span class="row">asleep<em>.</em><svg aria-hidden="true" class="sleep" viewBox="0 0 120 94"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 59l21-5-15 25 23-6" stroke-width="6"/><path d="M34 32l27-4-20 31 30-8" stroke-width="7"/><path d="M77 4l30 6-35 28 36 5" stroke-width="8"/></g></svg></span></h1>
+<p>I’m Joe. I make games, tools, and the occasional piece of condiment jewelry.</p>
 </div>
-<a href="/jj-adventure/" tabindex="-1" aria-hidden="true"><img class="photo" src="/jj-adventure/assets/device-map.webp" width="720" height="745" alt=""></a>
+<div class="scene">
+<img src="assets/after-hours.webp" width="1536" height="1024" fetchpriority="high" alt="A desk lamp lights a handheld game, a mustard pendant, a brain with a USB plug, and an open padlock.">
+<svg class="map" viewBox="0 0 1536 1024" role="group" aria-label="Explore the desk">
+<g class="sparkles" fill="#ffd771" aria-hidden="true">
+<path d="M107 36q5 35 28 39-23 4-28 39-3-35-28-39 25-4 28-39ZM1465 118q4 30 24 33-20 4-24 33-3-29-24-33 21-3 24-33ZM925 252q4 22 20 25-16 3-20 25-3-22-19-25 16-3 19-25Z"/>
+<circle cx="799" cy="29" r="7"/><circle cx="242" cy="49" r="7"/><circle cx="1334" cy="194" r="8"/><circle cx="1489" cy="298" r="6"/>
+</g>
+<path d="M712 93L1506 0V131L1260 178H739Z" class="noteTouch" data-theme-toggle aria-hidden="true" fill="transparent" cursor="pointer"/>
+<g aria-hidden="true" class="note" stroke="currentColor" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M1035 143C952 218 858 194 884 131S1034 206 817 160Q767 149 734 110M742 157Q740 134 731 106Q750 109 781 102"/>
+<!-- Hand-lettered note -->
+<g transform="translate(1015 49) rotate(-6 170 16) skewX(-12) scale(1.1 1.12)">
+<path d="M0 1l35 0m-18 1 1 47m29 0-2-48q38-4 23 17-6 9-22 7l29 25m9-48 14 22 16-24m-16 24v24"/>
+<path d="M144 1l34-1m-18 3 1 46m30-48 1 48m24-50-1 48m-23-24 23-1m41-22-25 2 1 46 26-2m-26-23h20"/>
+<path d="M296 1l-1 45 23 1m8 1 16-48 17 47m-26-14 20-1m17 16 3-47 16 29 14-30 1 48m17 0V1q31-3 27 13-1 14-26 13"/>
+<path class="detail" d="M292 63q76-9 151-4"/>
+</g></g>
+<g class="hot lamp" data-theme-toggle role="button" tabindex="0" aria-label="Desk lamp" aria-pressed="false">
+<path class="hit" d="M27 270 L290 114 Q361 -34 421 35 Q499 -36 546 68 Q642 62 705 166 Q705 215 580 282 L555 381 L354 448 L244 466 L203 550 L206 587 L257 605 L214 729 L52 695 Z"/></g>
+<a class="hot" href="/neat-objects/" aria-label="neat. objects" data-x="27" data-y="38">
+<path class="hit" d="M78 803 L250 678 L302 527 L372 450 L452 532 L506 699 L514 836 L444 867 L185 895 L80 838 Z"/></a>
+<a class="hot" href="/jj-adventure/" aria-label="JJ’s Adventure" data-x="48" data-y="23">
+<path class="hit" d="M496 697 L620 327 L654 302 L951 311 L990 357 L915 737 L855 820 L526 789 Z"/></a>
+<a class="hot" href="/remote-brain/" aria-label="Remote Brain" data-x="79" data-y="18">
+<path class="hit" d="M962 535 L1012 493 Q1018 282 1200 257 Q1392 225 1423 451 L1517 500 L1493 696 L1274 743 L1177 610 L1081 588 L1037 642 L959 623 Z"/></a>
+<a class="hot" href="/locksport/" aria-label="Locksport" data-x="75" data-y="51">
+<path class="hit" d="M1036 739 L1042 628 Q1066 571 1152 589 Q1215 602 1211 714 L1296 736 L1291 899 L1077 905 L1077 750 Z"/></a>
+</svg>
+<span class="hint" aria-hidden="true"></span>
+</div>
 </section>
-
-<div class="strip" role="list">
-<div role="listitem"><span class="label mono">Experiments</span><strong>04</strong></div>
-<div role="listitem"><span class="label mono">Operating hours</span><strong>After hours</strong></div>
-<div role="listitem"><span class="label mono">Status</span><strong><span class="dot" aria-hidden="true"></span>Building</strong></div>
+<section id="projects" aria-labelledby="work">
+<div class="bar">
+<h2 id="work">On the workbench<em>.</em></h2>
+<div class="switch" role="group" aria-label="Project layout">
+<button type="button" data-layout="grid" aria-pressed="true" title="Grid view"><svg viewBox="0 0 18 18" aria-hidden="true"><rect width="8" height="8" rx="1"/><rect x="10" width="8" height="8" rx="1"/><rect y="10" width="8" height="8" rx="1"/><rect x="10" y="10" width="8" height="8" rx="1"/></svg><span>Grid</span></button>
+<button type="button" data-layout="list" aria-pressed="false" title="List view"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M0 1h3v3H0zm5 0h13v3H5zM0 7.5h3v3H0zm5 0h13v3H5zM0 14h3v3H0zm5 0h13v3H5z"/></svg><span>List</span></button>
 </div>
-
-<section id="projects">
-<div class="sec-head mono"><span class="t">On the workbench</span><span>Ongoing personal projects</span></div>
+</div>
 <div class="cards">
-<a class="card" href="/remote-brain/">
-<div class="art logo"><img src="/remote-brain/assets/remote-brain.webp" width="1000" height="955" alt=""></div>
-<div class="body"><p class="pn mono">NI-001</p><h2>Remote Brain</h2><p class="tag">Your context should belong to you.</p><p class="desc">An experiment in persistent AI memory: keeping useful context across models, with a human in charge of what becomes knowledge.</p></div>
-<div class="meta"><div class="state mono"><span class="dot" aria-hidden="true"></span>Active</div><div class="chips mono"><span>AI</span><span>Memory</span><span>Tools</span></div></div>
+<a class="card jj" href="/jj-adventure/">
+<div class="art"><img src="/jj-adventure/assets/jj-cheer.webp" width="300" height="335" alt=""></div>
+<div class="copy"><p class="meta">NI-002</p><h3>JJ’s Adventure</h3><p class="desc">My kid stars in a Game Boy game. Level one is our house.</p></div>
 </a>
-<a class="card" href="/jj-adventure/">
-<div class="art"><img src="/jj-adventure/assets/title-screen.webp" width="900" height="900" alt="" style="image-rendering:pixelated;object-position:50% 18%"></div>
-<div class="body"><p class="pn mono">NI-002</p><h2>JJ&rsquo;s Adventure</h2><p class="tag">A little game made for an audience of one.</p><p class="desc">A Game Boy Color game for my five-year-old son, set in our own house, neighborhood and park.</p></div>
-<div class="meta"><div class="state mono"><span class="dot" aria-hidden="true"></span>Building</div><div class="chips mono"><span>Game dev</span><span>GB Studio</span><span>Family</span></div></div>
+<a class="card objects" href="/neat-objects/">
+<div class="art"><img src="/neat-objects/assets/neat-objects-card.webp" width="1200" height="824" alt=""></div>
+<div class="copy"><p class="meta">NI-003</p><h3>neat. objects</h3><p class="desc">I designed a mustard necklace. Then I met Mustard.</p></div>
 </a>
-<a class="card" href="/neat-objects/">
-<div class="art"><img src="/neat-objects/assets/neat-objects-card.webp" width="1200" height="824" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
-<div class="body"><p class="pn mono">NI-003</p><h2>neat. objects</h2><p class="tag">Things I wanted to exist.</p><p class="desc">3D-printed chains from the Kendrick&ndash;Drake era, from a lyric to a pendant Mustard signed at Hersheypark. Not for sale.</p></div>
-<div class="meta"><div class="state mono"><span class="dot" aria-hidden="true"></span>Ongoing</div><div class="chips mono"><span>3D printing</span><span>Hip-hop</span><span>Design</span></div></div>
-<a class="card" href="/locksport/">
-<div class="art"><img src="/locksport/assets/locksport-card.webp" width="1200" height="824" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
-<div class="body"><p class="pn mono">NI-004</p><h2>Donnovin&rsquo;s Workbench</h2><p class="tag">A field guide to locksport.</p><p class="desc">A pocket guide to a Christmas locksport kit: find a tool by its shape, see what it does, and try the interactive practice lock.</p></div>
-<div class="meta"><div class="state mono"><span class="dot" aria-hidden="true"></span>New</div><div class="chips mono"><span>Locksport</span><span>Field guide</span><span>Family</span></div></div>
+<a class="card brain" href="/remote-brain/">
+<div class="art"><img src="/remote-brain/assets/remote-brain.webp" width="1000" height="955" alt=""></div>
+<div class="copy"><p class="meta">NI-001</p><h3>Remote Brain</h3><p class="desc">Three AIs share one memory so I can stop introducing myself.</p></div>
+</a>
+<a class="card locks" href="/locksport/">
+<div class="art"><img src="/locksport/box.svg" width="570" height="424" alt=""></div>
+<div class="copy"><p class="meta">NI-004</p><h3>Locksport</h3><p class="desc">The Christmas gift that needed its own illustrated field guide.</p></div>
 </a>
 </div>
 </section>
-
-<section id="about" class="about">
-<h2>A little curiosity. A lot to figure out.</h2>
-<div class="rule" aria-hidden="true"></div>
-<p>neat.industries is where I build, learn, and document experiments, from AI and tools to games, gear, and other ideas.</p>
-</section>
-
-<section id="connect" class="connect">
-<div><h2>Let&rsquo;s compare notes.</h2><p>Working on something similar? I&rsquo;d like to hear about it.</p></div>
-<a class="btn mono" href="https://x.com/neatXindustries">@neatXindustries on X &#8599;&#xFE0E;</a>
-</section>
-<footer><span>neat.industries</span><span>&copy; 2026</span></footer>
+<section class="about" id="about">
+<div><h2>“Wouldn’t it be neat if<em>…</em>”</h2>
+<p>That’s usually how it starts. I like making things for an audience of one. Sometimes that’s my kid. Sometimes it’s me. This is where I write down how it went, including the parts I had to do twice.</p></div>
+<div class="proofs">
+<a class="shot" href="/jj-adventure/"><img src="/jj-adventure/assets/device-title.webp" width="720" height="828" alt="JJ’s Adventure running on a handheld" loading="lazy"><span>On the Chromatic</span></a>
+<a class="shot" href="/neat-objects/"><img src="/neat-objects/assets/mustard-print.webp" width="900" height="1195" loading="lazy" alt="The 3D-printed yellow mustard pendant"><span>Off the printer</span></a>
 </div>
+</section>
+</main>
+<footer id="connect">
+<a href="#top" class="brand" aria-label="neat.industries, back to top"><img src="/remote-brain/assets/neat-industries.webp" alt="neat. industries" width="650" height="439"></a>
+<div class="say"><b>Let’s compare notes<em>.</em></b><a href="https://x.com/neatXindustries">@neatXindustries on X</a></div>
+</footer>
+</div>
+<script>
+const page=document.documentElement;
+const $=s=>document.querySelector(s);
+const all=s=>document.querySelectorAll(s);
+function saveView(view) {
+  page.dataset.view=view;
+  try { localStorage.setItem('neat.home.view',view); } catch {}
+}
+function viewUI(){for(const b of all('[data-layout]'))b.setAttribute('aria-pressed',b.dataset.layout===(page.dataset.view||'grid'))}
+for(const b of all('[data-layout]'))b.addEventListener('click',()=>{saveView(b.dataset.layout);viewUI()});
+viewUI();
+const label=$('.hint');
+for(const a of all('.hot[data-x]')){
+ const show=()=>{label.style.left=a.dataset.x+'%';label.style.top=a.dataset.y+'%';label.textContent=a.getAttribute('aria-label');label.classList.add('on')};
+ const hide=()=>label.classList.remove('on');
+ a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show()});
+ a.addEventListener('pointerleave',hide);
+ a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))show()});
+ a.addEventListener('blur',hide);
+}
+window.addEventListener('keydown',e=>{if(e.key==='Escape')label.classList.remove('on')});
+function nav(){const part=['#about','#connect'].includes(location.hash)?location.hash:'#projects';for(const l of all('nav a'))l.classList.toggle('current',l.hash===part)}
+window.addEventListener('hashchange',nav);nav();
+function fit(){
+ const width=$('h1').clientWidth;
+ const limit=matchMedia('(max-width:760px)').matches?.995:.935;
+ const scale=Math.min(1.11,(width*limit)/$('.row:nth-child(2)').offsetWidth);
+ $('h1').style.setProperty('--stretch',scale)
+}
+fit();document.fonts.ready.then(fit);window.addEventListener('resize',fit);
+</script>
 </body>
 </html>
