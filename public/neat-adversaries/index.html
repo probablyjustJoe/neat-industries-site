@@ -34,6 +34,24 @@
 .film-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#141410;box-shadow:0 4px 0 var(--accent)}.film-play::after{content:"";position:absolute;left:30px;top:23px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #fff}
 .film .button{font:inherit;font-weight:600;cursor:pointer}
 @media(max-width:760px){.film{grid-template-columns:1fr;gap:1.2rem;padding:2rem 0 2.5rem}.film p{font-size:1.05rem}.film-play{width:62px;height:62px;margin:-31px 0 0 -31px}.film-play::after{left:24px;top:18px;border-width:13px 0 13px 21px}}
+
+.film{grid-template-columns:1.08fr 1fr}
+.film p{letter-spacing:-.01em;text-wrap:pretty}
+.film p+p{margin-top:.8rem}
+.film h2{margin-bottom:1.1rem}
+.case{margin-top:1.15rem}
+.case summary{list-style:none;font-weight:600;line-height:1.38;cursor:pointer;display:flex;gap:.65rem;align-items:baseline;padding:.32rem 0}
+.case summary::before{content:"+";font:600 1.26rem/1 var(--mono);color:var(--signal)}
+.case[open] summary::before{content:"−"}
+.case summary::-webkit-details-marker{display:none}
+.case summary:hover{color:var(--signal)}
+.case summary:focus-visible{outline:3px solid var(--signal);outline-offset:4px}
+.case p{font-size:1rem;line-height:1.5}
+.case p:first-of-type{margin-top:.6rem}
+.case .text-link{display:inline-block;font-weight:600;margin:.6rem 0 .2rem}
+.film .links{margin-top:1.1rem}
+@media(min-width:761px){.film:has(.case[open]){align-items:start}.film:has(.case[open]) .film-poster{margin-top:1.8rem}}
+@media(max-width:760px){.film{grid-template-columns:1fr}.film>div{grid-row:1}.film .links{display:none}.film{gap:1.45rem}}
 </style>
 <link rel="stylesheet" href="/assets/theme.css">
 </head>
@@ -55,7 +73,17 @@
 </div>
 <figure class="hero-art"><img src="assets/glove.webp" width="1000" height="1000" alt="Playful orange boxing-glove emblem with neat. on its wrist label and ADVERSARIES below" fetchpriority="high"></figure>
 </section>
-<section class="film" aria-labelledby="film-title"><button type="button" class="film-poster" data-film="film/adversaries-film.mp4" data-poster="film/poster.webp" data-title="neat.adversaries" aria-label="Play the neat.adversaries video, 40 seconds"><img src="film/poster.webp" width="1280" height="720" alt="" loading="lazy"><span class="film-play" aria-hidden="true"></span></button><div><span class="eyebrow">Watch / 0:40</span><h2 id="film-title">How a round works<em>.</em></h2><p>One idea, three AIs, sealed envelopes. Then all three open at once and I make the call.</p><div class="links"><button type="button" class="button" data-film="film/adversaries-film.mp4" data-poster="film/poster.webp" data-title="neat.adversaries">Play the video</button></div></div></section>
+<section class="film" aria-labelledby="film-title"><button type="button" class="film-poster" data-film="film/adversaries-film.mp4" data-poster="film/poster.webp" data-title="neat.adversaries" aria-label="Play the neat.adversaries video, 40 seconds"><img src="film/poster.webp" width="1280" height="720" alt="" loading="lazy"><span class="film-play" aria-hidden="true"></span></button><div><span class="eyebrow">Why I built it</span>
+<h2 id="film-title">By question ten, we’re both wrong<em>.</em></h2>
+<p>AI can make a guess sound like a fact. I ask a follow-up. Pretty soon we’re working out the details of a plan built on something neither of us checked.</p>
+<p>Sometimes the bad assumption was mine.</p>
+<p>That’s why I give each AI the original idea before it sees anyone else’s answer. All three can agree and still be wrong. I’m looking for the one that asks, <strong>“Wait. How do we know that?”</strong></p>
+<details class="case">
+<summary>When six made-up cases went to court</summary>
+<p>In <cite>Mata v. Avianca</cite>, lawyers filed citations to cases ChatGPT had invented. When one lawyer asked ChatGPT whether one of those cases was real, it said yes. It even told him where to look it up.</p>
+<p>The court sanctioned two lawyers and their firm, imposing a single $5,000 penalty.</p>
+<a class="text-link" href="https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF#page=19" target="_blank" rel="noopener">Read the court order (PDF, p. 19) ↗</a>
+</details><div class="links"><button type="button" class="button" data-film="film/adversaries-film.mp4" data-poster="film/poster.webp" data-title="neat.adversaries">Watch a round · 0:40</button></div></div></section>
 <section class="proof" id="proof" aria-labelledby="proof-title">
 <div><span class="eyebrow">Workshop 002 / Proof of concept</span><h2 id="proof-title">Claude built it. ChatGPT and Gemini broke it<em>.</em></h2></div>
 <div><p>Both AIs independently found the same bug in the workshop’s own code. Each also caught things the other missed.</p><p>Claude fixed it. They reviewed the fix and found another gap. Fixed again. v0.2 accepted.</p><div class="links"><a class="text-link" href="https://github.com/probablyjustJoe/neat-adversaries">View the code ↗</a></div></div>
