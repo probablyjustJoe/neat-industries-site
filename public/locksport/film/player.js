@@ -130,6 +130,15 @@
     play.hidden = true;
   });
   video.addEventListener('playing',() => {play.hidden = true; video.controls = true;});
+  // Play once: never loop, and close the player when the film ends.
+  video.loop = false;
+  video.addEventListener('ended', () => {
+    const fs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fs && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    else if (fs && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    if (video.webkitDisplayingFullscreen && video.webkitExitFullscreen) video.webkitExitFullscreen();
+    if (box.open) box.close();
+  });
   q('#ni-close').addEventListener('click',() => box.close());
   box.addEventListener('click', ev => {
     if (ev.target !== box) return;
