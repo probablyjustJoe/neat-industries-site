@@ -185,8 +185,14 @@ nav a:nth-child(2){display:none}
 .photo span{font-size:.72rem;letter-spacing:0}
 }
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.film{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}.film h2 em{font-style:normal;color:var(--accent)}.film p{font-size:1.13rem;line-height:1.5;max-width:30em;margin:.7rem 0 0}
+.film-poster{position:relative;display:block;width:100%;padding:0;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#9fd3ff;cursor:pointer;aspect-ratio:16/9}.film-poster img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:auto;transition:transform .25s}.film-poster:hover img{transform:scale(1.03)}
+.film-play{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:64px;height:64px;border-radius:14px;background:#141410;color:#f6f5ef;box-shadow:0 4px 0 var(--accent)}.film-play svg{width:28px;height:28px;margin-left:4px}
+.film .start{display:inline-flex;align-items:center;border:0;cursor:pointer}
+@media(max-width:760px){.film{grid-template-columns:1fr;gap:1.2rem}.film p{font-size:1.05rem}.film-play{width:50px;height:50px;right:10px;bottom:12px}.film-play svg{width:22px;height:22px}}
 </style>
 <script defer src="tiles.js"></script><script defer src="tour.js"></script>
+<script defer src="/assets/film.js"></script>
 <link rel="stylesheet" href="/assets/theme.css">
 </head><body><div class="wrap" id="top">
 <header><a class="brand" href="/" aria-label="neat.industries home"><img src="assets/neat-industries.webp" alt="neat. industries" width="650" height="439"></a>
@@ -252,6 +258,7 @@ nav a:nth-child(2){display:none}
 </g></svg>
 <a class="screenLink" href="#world" aria-label="Press Start on JJ’s handheld"></a>
 </div></section>
+<section class="chapter film" aria-labelledby="filmTitle"><button type="button" class="film-poster" data-film="film/jjs-adventure-film.mp4" data-poster="film/poster.webp" data-title="JJ’s Adventure" aria-label="Play the JJ’s Adventure trailer, 32 seconds"><img src="film/poster.webp" width="1280" height="720" alt="" loading="lazy"><span class="film-play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M1 0H4V2H7V4H10V6H13V8H10V10H7V12H4V14H1Z"/></svg></span></button><div><div class="kicker mono">Trailer <span>/</span> 0:32</div><h2 id="filmTitle">To the park<em>…</em> and beyond<em>.</em></h2><p>The trampoline, the rainbow, the ride to the park, and everyone who’s in it.</p><div class="go"><button type="button" class="start" data-film="film/jjs-adventure-film.mp4" data-poster="film/poster.webp" data-title="JJ’s Adventure"><svg width="18" height="18" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M1 0H4V2H7V4H10V6H13V8H10V10H7V12H4V14H1Z"/></svg>Play the trailer</button></div></div></section>
 <section id="world" class="chapter" tabindex="-1" aria-labelledby="worldTitle">
 <div class="bar"><h2 id="worldTitle">Explore JJ’s world<em>.</em></h2>
 <div id="places" class="tabs" role="group" aria-label="Choose a place">
