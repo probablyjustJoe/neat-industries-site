@@ -1,0 +1,13 @@
+# Keep shared project links, cached pages and film embeds working.
+/neat-adversaries                         /the-council/                          301
+/neat-adversaries/                        /the-council/                          301
+/neat-adversaries.html                    /the-council/                          301
+/neat-adversaries/index                   /the-council/                          301
+/neat-adversaries/index.html              /the-council/                          301
+/neat-adversaries/assets/glove.webp       /the-council/assets/the-council.webp   301
+/neat-adversaries/assets/social-badge-v2.jpg /the-council/assets/council-share.jpg 301
+/neat-adversaries/film/poster.webp        /the-council/film/poster.webp          301
+/neat-adversaries/film/adversaries-film.mp4 /the-council/film/the-council.mp4    301
+
+# The public project and its source repository have different names.
+/the-council/code                         https://github.com/probablyjustJoe/neat-adversaries 302
