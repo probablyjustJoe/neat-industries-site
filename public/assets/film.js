@@ -49,7 +49,8 @@
     box.showModal();
     box.querySelector('.nf-close').focus();
     if (current !== src) {
-      current = src;
+      // Only track a film once its media source has been attached.
+      current = null;
       video.removeAttribute('src');
       video.controls = false;
       const id = ++loadId;
@@ -69,6 +70,7 @@
       }
       say('');
       video.src = url;
+      current = src;
     }
     if (video.ended) video.currentTime = 0;
     video.controls = true;
