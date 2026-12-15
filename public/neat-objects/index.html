@@ -96,6 +96,13 @@ footer{flex-direction:column}}
 [data-theme=night] :is(.nfs,.back){color:var(--paper)}
 [data-theme=night] .back:hover{background:var(--signal)}
 @media(max-width:430px){header{gap:8px}nav{font-size:clamp(13px,4vw,15px);gap:clamp(8px,3.2vw,14px)}}
+.film{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center;padding:0 0 56px}
+.film h2{margin:0 0 14px;font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif;font-weight:700;font-size:44px;line-height:.95;text-transform:uppercase}.film h2 span{color:var(--orange)}
+.film p:not(.kicker){font-size:18px;line-height:1.5;margin:0 0 24px;max-width:30em}.film .kicker{margin-bottom:14px}
+.film-poster{position:relative;display:block;width:100%;padding:0;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#141412;cursor:pointer;aspect-ratio:16/9}.film-poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}.film-poster:hover img{transform:scale(1.03)}
+.film-play{position:absolute;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:#f4f3ef;box-shadow:0 4px 0 var(--orange)}.film-play::after{content:"";position:absolute;left:25px;top:19px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #141412}
+.film-btn{font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;padding:15px 22px;border:0;border-radius:10px;background:var(--ink);color:var(--paper);box-shadow:0 4px 0 var(--orange);cursor:pointer}
+@media(max-width:760px){.film{grid-template-columns:1fr;gap:20px;padding-bottom:44px}.film h2{font-size:38px}.film p:not(.kicker){font-size:17px}.film-play{width:52px;height:52px;right:10px;bottom:10px}.film-play::after{left:20px;top:15px;border-width:11px 0 11px 18px}}
 </style>
 <link rel="stylesheet" href="/assets/theme.css">
 </head>
@@ -123,6 +130,8 @@ footer{flex-direction:column}}
 <h2>Not for<br>sale.</h2>
 <p><strong>These aren&rsquo;t products.</strong>They&rsquo;re things I wanted to exist, so I made them. No shop, no listings, no orders. Just the ideas and what it took to get them off the screen and onto a chain.</p>
 </section>
+
+<section class="film" aria-labelledby="filmTitle"><button type="button" class="film-poster" data-film="film/neat-objects-film.mp4" data-poster="film/poster.webp" data-title="neat. objects" aria-label="Play the neat. objects video, 28 seconds"><img src="film/poster.webp" width="1280" height="720" alt="" loading="lazy"><span class="film-play" aria-hidden="true"></span></button><div><p class="kicker mono">Watch / 0:28</p><h2 id="filmTitle">Made for one night. <span>Kept for life.</span></h2><p>A lyric, five chains, one show in Hershey, and the pendant Mustard signed.</p><button type="button" class="film-btn" data-film="film/neat-objects-film.mp4" data-poster="film/poster.webp" data-title="neat. objects">Play the video</button></div></section>
 
 <section class="ch">
 <div class="text">
@@ -206,5 +215,6 @@ footer{flex-direction:column}}
 <p class="fine">Fan-made objects. Not affiliated with any artist or label, and not for sale.</p>
 <footer><span>neat.industries / neat. objects</span><span>&copy; 2026</span></footer>
 </div>
+<script defer src="/assets/film.js"></script>
 </body>
 </html>
