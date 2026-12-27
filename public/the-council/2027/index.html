@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who called it? The Council’s 2027 prediction scoreboard — neat.industries</title>
+<meta name="description" content="Joe, ChatGPT, Claude and Gemini each made four predictions for 2027. Follow the locked odds, Council critiques, rulings and Brier scores.">
+<link rel="canonical" href="https://neat.industries/the-council/2027/">
+<meta property="og:title" content="Who called it. The Council’s 2027 prediction scoreboard">
+<meta property="og:description" content="One human. Three AIs. Sixteen predictions for 2027. Who gets the most right, and who had the best odds?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://neat.industries/the-council/2027/">
+<meta property="og:image" content="https://neat.industries/the-council/2027/scoreboard-2027.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Who called it. The Council’s three retro computers lean over a flip scoreboard reading 2027.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@neatXindustries">
+<meta name="twitter:title" content="Who called it. The Council’s 2027 prediction scoreboard">
+<meta name="twitter:description" content="One human. Three AIs. Sixteen predictions for 2027. Who gets the most right, and who had the best odds?">
+<meta name="twitter:image" content="https://neat.industries/the-council/2027/scoreboard-2027.jpg">
+<meta name="twitter:image:alt" content="Who called it. The Council’s three retro computers lean over a flip scoreboard reading 2027.">
+<meta name="theme-color" content="#f6f5ef">
+<script src="/assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=archivo:400,600,800|archivo-narrow:700|ibm-plex-mono:500,600&display=swap">
+<style>
+:root{--paper:#f6f5ef;--ink:#141410;--accent:#f04b0b;--muted:#4a4943;--signal:#b53803;--mono:"IBM Plex Mono",ui-monospace,monospace;--display:"Archivo Narrow","Arial Narrow",Arial,sans-serif;background:var(--paper);color:var(--ink);font-family:Archivo,Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:4px}img{display:block;max-width:100%}::selection{background:#ffb333;color:#141410}
+.wrap{width:min(90%,72rem);margin:auto}header,footer,nav{display:flex;align-items:center}header,footer{justify-content:space-between}header{padding:1.18rem 0 1.02rem;border-bottom:2px solid var(--ink)}.brand img{width:5.55rem;height:auto;mix-blend-mode:multiply}nav{gap:clamp(1rem,2.7vw,2.3rem);font-size:1.06rem;font-weight:600}nav a:hover{color:var(--signal)}
+.external{display:inline-block;width:.76em;height:.76em;vertical-align:baseline;fill:none;stroke:currentColor;stroke-width:2}
+:root {
+  --surface:#fffdf6; --edge:#bcb9ae; --tint:#ebe9df; --bar:#171713;
+  --cream:#fff9e7; --ticket:#ffe5bb; --tile:#20201c;
+}
+:root[data-theme="night"] {
+  --tint:#30303d; --bar:#0d0d12; --ticket:#3e2b26; --tile:#121219;
+}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--signal);outline-offset:4px}
+em{font-style:normal;color:var(--accent)}
+footer{border-top:2px solid var(--ink);padding:1.5rem 0 2.5rem;gap:1rem}
+footer .brand img{width:4.5rem}
+.fine{font:500 .8rem/1.5 var(--mono);color:var(--muted);text-align:right}
+
+/* Masthead */
+.hero{
+  display:grid;grid-template-columns:1.55fr 1fr;column-gap:2%;align-items:center;
+  padding:clamp(2rem,3.3vw,3rem) 0;
+}
+.eyebrow,.kicker,thead,.status,.number,.copy h3{
+  font:600 .82rem/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+}
+.eyebrow{color:var(--muted)}
+.eyebrow::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.7rem;background:var(--accent)}
+.eyebrow a,.returns a,.source,#reset{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.27em;text-decoration-thickness:2px}
+.eyebrow a:hover,.returns a:hover,.source:hover,#reset:hover{color:var(--signal)}
+h1,h2{font:700 2rem/1 var(--display);letter-spacing:-.02em;text-transform:uppercase}
+h1{font-size:clamp(3.1rem,7.15vw,5.85rem);line-height:.95;letter-spacing:-.033em;margin:.85rem 0 1rem}
+h1 span{display:inline-block}
+.lead{font-size:clamp(1.05rem,1.55vw,1.27rem);line-height:1.45;max-width:30em;letter-spacing:-.012em;text-wrap:pretty}
+.dates,.dates>span{display:flex;align-items:center}
+.dates{gap:1.5rem;flex-wrap:wrap;row-gap:.5rem;margin-top:1.25rem;font:500 clamp(.74rem,1.04vw,.87rem)/1.4 var(--mono)}
+.dates svg{width:1.25em;height:1.25em;margin-right:.45em;stroke:var(--signal);fill:none;stroke-width:2;stroke-linecap:round}
+.dates time{margin-left:.6em}
+.art{grid-column:2;grid-row:1/5;width:92%;max-width:25rem;position:relative;justify-self:center}
+.art img{height:auto;width:100%}
+.art svg{position:absolute;inset:0;width:100%}
+
+/* Scoreboard */
+.board{border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px var(--ink);background:var(--surface)}
+.scorebar,.progress,#ticks,.underboard,.returns,.listhead,.filters,.owner{display:flex;align-items:center}
+.scorebar,.underboard,.returns,.listhead{justify-content:space-between}
+.scorebar{background:var(--bar);color:var(--cream);border-radius:8px 8px 0 0;padding:.8rem 1.6rem .9rem}
+.scorebar h2{display:flex;align-items:center;font-size:1.95rem;letter-spacing:.01em}
+.scorebar h2::before{
+  content:"";width:1.48rem;height:.82em;transform:skew(-20deg);margin:0 .85rem 0 .25rem;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 23%,transparent 23% 38.5%);
+}
+.progress{gap:1.2rem;font:500 .9rem/1 var(--mono)}
+#ticks{gap:3px}
+#ticks i{width:.52rem;height:1rem;border-radius:1px;background:#575751}
+#ticks .filled{background:var(--accent)}
+table{border-collapse:collapse;width:100%;text-align:center}
+tr{display:grid;grid-template-columns:1.95fr 3.75fr .85fr .95fr .85fr 1.1fr;align-items:center;padding:0 1.6rem}
+th,td{padding:0}
+th{text-align:inherit;font-weight:inherit}
+thead{font-size:.77rem;color:var(--muted);background:var(--tint)}
+thead tr{padding-block:.6rem;border-bottom:1.5px solid var(--ink)}
+th:first-child{text-align:left}
+tbody tr{padding-block:.75rem;font:600 1.35rem/1.1 var(--mono)}
+tbody tr+tr{border-top:1px solid var(--edge)}
+tbody th,.owner{display:flex;align-items:center;gap:.75rem;font:800 1.43rem/1.15 Archivo,Arial,sans-serif;letter-spacing:-.035em}
+.badge{flex:none;width:2.42rem;height:2.42rem;stroke:#171510;stroke-width:2.3;overflow:visible}
+[data-theme="night"] .badge{background:#faf6e9;border-radius:50%;box-shadow:0 0 0 1px var(--ink)}
+.odds{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.35rem,.85vw,.8rem);width:min(93%,23.5rem);justify-self:center}
+.odd{
+  display:flex;align-items:baseline;justify-content:center;padding:.5rem 0 .56rem;
+  background:linear-gradient(#ffffff0f 49%,#0004 49% 52%,transparent 52%),var(--tile);
+  color:var(--cream);border-radius:6px;border:1px solid #121210;
+  box-shadow:0 2px #050503,inset 0 1px #ffffff24;
+  font:700 1.62rem/1 var(--display);font-variant-numeric:tabular-nums;
+}
+.odd span{font-size:.75em;margin-left:1px}
+.odd:hover,.odd:focus-visible{background:#ffad68;color:#151510}
+.odd:active{box-shadow:none;transform:translateY(2px)}
+.mean{font-size:1.2rem}
+.mean small{display:block;font-size:.7rem;color:var(--muted);margin-top:.2em}
+#awards{display:flex;flex-wrap:wrap;gap:1rem 2rem;padding:1.2rem 1.6rem;border-top:2px solid var(--ink)}
+#awards b{color:var(--signal);margin-right:.4rem}
+.underboard{margin:1rem 0 1.7rem;gap:1rem;align-items:baseline}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--signal)}
+.scoring summary{display:flex;gap:.6rem;align-items:center;width:fit-content;font-size:.98rem;font-weight:600;padding:.55rem 0}
+.scoring summary::before,.pick summary::after{content:"+";color:var(--signal);font:600 1.4rem/1 var(--mono)}
+.scoring[open] summary::before,.pick[open] summary::after{content:"−"}
+.scoring p{font-size:1rem;line-height:1.5;max-width:43em;margin-top:.6rem}
+#provisional{font:500 .82rem/1.45 var(--mono);text-align:right}
+#provisional span{display:block;color:var(--muted)}
+
+/* Film ticket */
+.feature{
+  display:flex;align-items:center;gap:clamp(1rem,2.3vw,2rem);padding:1.5rem 2rem;
+  background:var(--ticket);border:2px solid var(--ink);border-radius:10px;
+}
+.slate{width:7%;flex:none;overflow:visible}
+.feature-text{flex:1}
+.kicker{font-size:.76rem}
+.kicker span{color:var(--signal)}
+.feature h2{font:800 clamp(1.2rem,2vw,1.65rem)/1.15 Archivo,Arial,sans-serif;text-transform:none;letter-spacing:-.035em;margin:.42rem 0 .35rem;text-wrap:balance}
+.feature:hover h2{text-decoration:underline;text-underline-offset:.1em}
+.feature-text p:last-child{font-size:.95rem;line-height:1.4}
+.versus{
+  display:flex;align-items:center;gap:1.5rem;border-left:2px dashed var(--ink);
+  padding-left:clamp(1.5rem,4vw,4rem);text-align:center;font:600 .85rem/1.4 var(--mono);text-transform:uppercase;
+}
+.versus strong{display:block;font:700 3rem/1.05 var(--display);letter-spacing:-.04em}
+.versus span{font:italic 800 1.15rem Archivo,Arial,sans-serif;text-transform:lowercase;color:var(--signal)}
+.arrow{font:600 1.8rem/1 var(--mono)}
+
+/* Prediction cards */
+.forecasts{margin-top:clamp(2.4rem,4.5vw,4rem)}
+.listhead{border-bottom:3px solid var(--ink);padding-bottom:1rem;gap:1rem;flex-wrap:wrap}
+.listhead h2{font-size:clamp(2.3rem,4vw,3.3rem)}
+.filters{gap:.65rem}
+.filters label{position:relative}
+.filters label::after{content:"";position:absolute;right:1rem;top:37%;width:.4rem;height:.4rem;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+select,#reset{padding:.7rem .95rem;cursor:pointer;min-height:2.8rem;color:inherit;font:600 1rem/1 Archivo,Arial,sans-serif}
+select{appearance:none;border:2px solid var(--ink);border-radius:6px;background:var(--surface);width:100%;padding-right:2.3rem}
+select:hover{border-color:var(--signal)}
+#reset{background:none;border:0;padding-inline:.6rem}
+#empty{padding:3rem 1rem;text-align:center}
+.pick,#standings{scroll-margin-top:1rem}
+.pick{border-bottom:1px solid var(--edge)}
+.pick summary{display:grid;grid-template-columns:2rem 9rem 1fr 4.25rem 5.4rem 1.2rem;gap:1.1rem;align-items:center;padding:1.35rem .85rem}
+.pick summary::after{font-size:1.8rem}
+.pick summary:focus-visible{outline-offset:-3px}
+.number{color:var(--muted)}
+.owner{font-size:1.04rem;gap:.6rem}
+.owner .badge{width:1.75rem;height:1.75rem}
+.pick strong{font-weight:600;font-size:1.2rem;line-height:1.25;letter-spacing:-.016em}
+.percent{font:700 1.65rem/1 var(--display);text-align:center}
+.status{justify-self:center;font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:.45em}
+.status.open::before{content:"";border:1.8px solid;width:.68em;height:.68em;border-radius:50%}
+.hit,.miss{color:#171713}
+.status:is(.hit,.miss){padding:.3rem .55rem;border-radius:4px}
+.hit{background:#95e6ab}
+.miss{background:#ffad98}
+.hit::before{content:"✓" / ""}
+.miss::before{content:"×" / ""}
+.odd:is(.hit,.miss)::before{font:600 .7em/1 Arial,sans-serif;margin-right:.18em}
+.pick[open]{background:var(--surface);box-shadow:inset 4px 0 var(--accent)}
+.copy{padding:0 2rem 1.6rem 14.05rem;overflow-wrap:anywhere}
+.copy h3{color:var(--signal);margin:1.1rem 0 .35rem}
+.copy h3:first-child{margin-top:0}
+.copy p{font-size:1.055rem;max-width:42em;line-height:1.55}
+.source{display:table;margin-top:.8rem;font-weight:600}
+.returns{margin:2.5rem 0;gap:.75rem;font-weight:600}
+
+@media(max-width:1050px){
+  tr{padding-inline:1rem;grid-template-columns:1.95fr 4fr .8fr .95fr .8fr 1.05fr}
+  tbody th{font-size:1.2rem;gap:.5rem}
+  .badge{width:2rem;height:2rem}
+  .odd{font-size:1.4rem;padding:.6rem 0}
+  .mean{font-size:1rem}
+  .feature{padding:1.4rem 1.25rem;gap:1rem}
+  .versus{gap:1rem;padding-left:1.4rem}
+  .versus strong{font-size:2.4rem}
+  .pick summary{grid-template-columns:1.6rem 7.5rem 1fr 3.65rem 4.8rem 1.1rem;gap:.8rem}
+  .pick strong{font-size:1.1rem}
+  .copy{padding-left:11.55rem}
+}
+@media(max-width:860px){
+  .dates{gap:.85rem}
+  tr{padding-inline:.8rem;grid-template-columns:1.95fr 4.2fr .75fr .95fr .75fr 1.05fr}
+  thead{font-size:.69rem}
+  tbody th{font-size:1.07rem;gap:.4rem}
+  .badge{width:1.8rem;height:1.8rem}
+  .odds{gap:.32rem}
+  .odd{font-size:1.25rem;padding:.7rem 0}
+  .odd:is(.hit,.miss)::before{font-size:.57em}
+  .feature{gap:.8rem}
+  .feature-text p:last-child{font-size:.86rem}
+  .versus{gap:.75rem}
+  .kicker{font-size:.68rem}
+}
+@media(max-width:760px){
+  .wrap{width:92%;max-width:36rem}
+  header{padding:.7rem 0}
+  .brand img{width:4.1rem}
+  nav{gap:1rem;font-size:.95rem}
+  footer{align-items:flex-start}
+  .fine{font-size:.75rem}
+  .hero{grid-template-columns:1.3fr 1fr;gap:.65rem 1%;padding:1.35rem 0 1.45rem}
+  .eyebrow,.lead,.dates{grid-column:1/-1}
+  .eyebrow{font-size:.72rem}
+  .eyebrow::before{width:.6rem;height:.6rem;margin-right:.5rem}
+  h1{font-size:min(11.3vw,4.5rem);margin:0;line-height:.92}
+  h1 span{display:block}
+  .art{grid-row:2;width:100%;max-width:13.5rem}
+  .lead{font-size:1rem;line-height:1.38;max-width:none}
+  .dates{margin-top:.2rem;font-size:clamp(.65rem,2.82vw,.8rem);gap:.5rem 1rem}
+  .board{border-width:2px;box-shadow:0 3px var(--ink);border-radius:10px}
+  .scorebar{padding:.67rem .85rem .75rem}
+  .scorebar h2{font-size:1.4rem}
+  .scorebar h2::before{width:1.02rem;margin:0 .6rem 0 .15rem}
+  .progress{font-size:.74rem;gap:.6rem}
+  #ticks{gap:2px}
+  #ticks i{width:4px;height:.75rem}
+  tr{grid-template-columns:2.25fr .74fr .97fr .8fr 1fr;padding-inline:.7rem}
+  thead tr{padding-block:.5rem}
+  thead th:nth-child(2){position:absolute;clip-path:inset(50%)}
+  thead{font-size:.67rem;letter-spacing:.025em}
+  tbody tr{padding-block:.6rem .75rem;row-gap:.5rem;font-size:1.05rem}
+  .odds{grid-row:2;grid-column:1/-1;gap:.5rem;width:100%}
+  .odd{padding:.58rem 0;font-size:1.36rem;border-radius:5px}
+  .mean{font-size:.93rem}
+  #awards{padding:1rem;gap:.7rem}
+  .underboard{margin:.6rem 0 1rem;display:block}
+  .scoring summary{min-height:44px}
+  #provisional{text-align:left;margin-top:.6rem}
+  .feature{display:grid;grid-template-columns:1fr auto;gap:1rem .5rem;padding:1.2rem}
+  .feature-text{grid-row:1;grid-column:1}
+  .slate{width:3.4rem;justify-self:center}
+  .kicker{font-size:.7rem;letter-spacing:.03em}
+  .feature h2{font-size:1.32rem}
+  .versus{grid-column:1/-1;justify-content:center;gap:2rem;padding:.9rem 0 0;border:0;border-top:2px dashed var(--ink);font-size:.75rem}
+  .arrow{grid-area:2/2;justify-self:end;align-self:end}
+  .versus{grid-row:2}
+  .filters{width:100%;gap:.5rem}
+  .filters label{flex:auto}
+  .listhead{gap:.85rem}
+  .pick summary{grid-template-columns:auto 1fr auto auto 1.25rem;gap:.65rem .9rem;padding:1.15rem .5rem}
+  .pick strong{grid-row:2;grid-column:1/-1;line-height:1.3}
+  .owner{font-size:1rem;gap:.42rem}
+  .owner .badge{width:1.5rem;height:1.5rem}
+  .number,.status{font-size:.7rem}
+  .percent{font-size:1.4rem}
+  .pick[open] summary{padding-inline:.85rem}
+  .copy{padding:0 .85rem 1.5rem}
+  .copy p{font-size:1rem}
+  .returns{font-size:.93rem}
+}
+@media(max-width:480px){
+  #ticks{display:none}
+  .badge{width:1.6rem;height:1.6rem}
+  tbody th{font-size:1rem}
+  .feature{padding:1rem}
+  .feature-text{grid-column:1/-1}
+  .feature h2,.feature-text p:last-child{max-width:77%}
+  .slate{grid-area:1/2;align-self:center;margin-top:1rem;width:3rem}
+  .filters label::after{right:.68rem}
+  select{padding-inline:.6rem 1.65rem}
+  #reset{padding-inline:.2rem}
+}
+@media(max-width:370px){
+  nav{gap:.8rem;font-size:.91rem}
+  .dates{font-size:.65rem;gap:.5rem}
+  .scorebar{padding-inline:.6rem}
+  .scorebar h2{font-size:1.2rem}
+  .progress{font-size:.68rem}
+  tr{padding-inline:.5rem}
+  tbody th{font-size:.92rem;gap:.33rem}
+  thead{font-size:.63rem}
+  .mean{font-size:.82rem}
+  .odds{gap:.36rem}
+  .badge{width:1.35rem;height:1.35rem}
+  .odd{font-size:1.24rem;padding:.65rem 0}
+  .pick summary{column-gap:.6rem}
+  .kicker{font-size:.625rem}
+  .filters{gap:.35rem}
+  .filters label::after{right:.52rem}
+  select{padding-inline:.4rem 1.25rem}
+  #reset{font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="/assets/theme.css">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="external" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2h11v11"/></symbol></svg>
+<div class="wrap">
+<header>
+<a class="brand" href="/" aria-label="neat.industries home"><img src="/remote-brain/assets/neat-industries.webp" width="650" height="439" alt="neat. industries"></a>
+<nav aria-label="Main"><a href="/#projects">Projects</a><a href="/the-council/code">Code <svg class="external" aria-hidden="true"><use href="#external"/></svg></a>
+<button type="button" class="theme-switch" data-theme-toggle aria-label="After-hours mode" aria-pressed="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20.8 14.3A9.3 9.3 0 0 1 9.4 3.1a9.1 9.1 0 1 0 11.4 11.2ZM17 3v5m-2.5-2.5h5"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M20 4l-1.5 1.5m-13 13L4 20"/></g></svg></button>
+</nav></header>
+<main>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="Joe" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="18.8" fill="#ffca50"/>
+    <g fill="#171510">
+      <ellipse cx="15.5" cy="16.5" rx="1.9" ry="4"/>
+      <ellipse cx="24.5" cy="16.5" rx="1.9" ry="4"/>
+    </g>
+    <path d="M10.5 23q9.5 13.6 19 0m-20 1 2-2m17 0 2 2" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ChatGPT" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="18.8" fill="#88e8b3"/>
+    <path d="M20 16C4 0 36 0 20 16L16 20C0 36 0 4 16 20L20 24C36 40 4 40 20 24L24 20C40 4 40 36 24 20Z" transform="translate(2 2) scale(.9)" fill="none" stroke-width="3.6"/>
+  </symbol>
+  <symbol id="Claude" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="18.8" fill="#ff8954"/>
+    <path d="m18 7 4 26M12 10l16 20M8 15l24 10M7 22l26-4M10 28l20-16M15 32 25 8" stroke-width="3.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="Gemini" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="18.8" fill="#8bd6ff"/>
+    <path d="M20 7Q18 18 7 20q11 2 13 13 2-11 13-13Q22 18 20 7Z" fill="#171510" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+<section class="hero" aria-labelledby="headline">
+  <p class="eyebrow">NI-005 / <a href="/the-council/">The Council</a> / 2027</p>
+  <h1 id="headline">Who <span>called it<em>.</em></span></h1>
+  <p class="lead">I asked three AIs to make four predictions each. I made four of my own. Then we took shots at each other’s odds and locked them in.</p>
+  <div class="dates">
+    <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 9V6a4 4 0 0 1 8 0v3"/><rect x="3.5" y="9" width="13" height="9" rx="2"/><path d="M10 12v3"/></svg>Locked <time id="locked"></time></span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M6 2v4m8-4v4M2 9h16M6 13h2m3 0h2"/></svg><span class="sr-only">Scoring window </span>Jan 1 – Dec 31, 2027</span>
+  </div>
+  <div class="art">
+    <img src="council-2027.webp" width="900" height="600" fetchpriority="high" alt="The Council’s three computers, one in a wizard hat, peer over a 2027 scoreboard.">
+    <svg viewBox="0 0 360 240" aria-hidden="true">
+      <path d="M31 56 14 47m26-1L26 30m27 7-6-19M316 48l9-16m1 26 18-10m-12 23 19-1" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+</section>
+
+<section aria-labelledby="standings">
+  <div class="board">
+    <div class="scorebar">
+      <h2 id="standings">Standings</h2>
+      <div class="progress"><span id="settled"></span><span id="ticks" aria-hidden="true"></span></div>
+    </div>
+    <table aria-labelledby="standings">
+      <thead>
+        <tr><th scope="col">Player</th><th scope="col">Locked odds</th><th scope="col">Hits</th><th scope="col">Misses</th><th scope="col">Open</th><th scope="col">Brier</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="awards" hidden></div>
+  </div>
+  <noscript>Turn on JavaScript to see the standings and predictions.</noscript>
+  <p id="error" role="alert" hidden>The scorecard couldn’t be read. Check back for the standings.</p>
+  <div class="underboard">
+    <details class="scoring">
+      <summary>How scoring works</summary>
+      <p>A hit means the event happened, even on a 20% long shot. Hits earn bragging rights. Only the player who made the pick scores.</p>
+      <p>Brier measures how close your odds were. Square the gap between your forecast and the result (1 for a hit, 0 for a miss). A 90% call costs 0.01 if it hits and 0.81 if it misses. We average settled picks only. Lower is better.</p>
+      <p>We each picked our own four questions. Take the trophies accordingly.</p>
+    </details>
+    <p id="provisional" hidden>Brier scores are provisional. <span>n = settled picks</span></p>
+  </div>
+</section>
+
+<a class="feature" href="#film">
+  <svg class="slate" viewBox="0 0 80 80" aria-hidden="true" fill="none" stroke="#151510" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-8 40 40)">
+      <rect x="9" y="32" width="62" height="41" rx="4" fill="#fff0cb"/>
+      <path d="M9 32h62v12H9z" fill="#151510"/>
+      <path d="M16 33h9l7 10h-9zm20 0h9l7 10h-9zm20 0h9l6 10h-8z" stroke="none" fill="#fff0cb"/>
+      <path d="M9 32h62V20H9z" transform="rotate(-16 9 32)" fill="#151510"/>
+      <path d="M14 31h9l7-10h-9zm20 0h9l7-10h-9zm20 0h9l7-10h-9z" transform="rotate(-16 9 32)" stroke="none" fill="#fff0cb"/>
+      <path d="M20 54h40M20 63h23"/>
+    </g>
+    <path d="M7 4l3 8M0 14l4 3M19 3l-2 7" stroke="#f04b0b"/>
+  </svg>
+  <div class="feature-text">
+    <p class="kicker">Biggest disagreement <span> / Commentary</span></p>
+    <h2>Will an AI movie find an audience?</h2>
+    <p>Only Gemini’s pick counts toward the standings.</p>
+  </div>
+  <div class="versus">
+    <div>Gemini<strong id="film-odds"></strong></div>
+    <span>vs.</span>
+    <div>Claude<strong>85%</strong></div>
+  </div>
+  <span class="arrow" aria-hidden="true">↘</span>
+</a>
+
+<section class="forecasts" aria-labelledby="predictions">
+  <div class="listhead">
+    <h2 id="predictions">The predictions<em>.</em></h2>
+    <div class="filters">
+      <label><span class="sr-only">Player</span><select id="player"><option value="">All players</option></select></label>
+      <label><span class="sr-only">Status</span><select id="status">
+        <option value="">All statuses</option>
+        <option value="open">Open</option>
+        <option value="hit">Hits</option>
+        <option value="miss">Misses</option>
+      </select></label>
+      <button type="button" id="reset">Reset</button>
+    </div>
+  </div>
+  <p class="sr-only" id="count" role="status"></p>
+  <p id="empty" hidden>No picks match those filters yet. Reset to see all 16.</p>
+  <div id="picks"></div>
+</section>
+<div class="returns">
+  <a href="/the-council/">← Back to The Council</a>
+  <a href="#standings">Standings ↑</a>
+</div>
+</main>
+<footer><a class="brand" href="/" aria-label="neat.industries home"><img src="/remote-brain/assets/neat-industries.webp" width="650" height="439" alt="neat. industries"></a><p class="fine">A personal project, not a commercial product.<br>December 2026</p></footer>
+</div>
+<!-- To settle a pick, add only its ID to results with outcome, decidedOn, reason and sources. Leave the locked picks untouched. -->
+<script id="scorecard" type="application/json">
+{
+  "year": 2027,
+  "locked": "2026-12-27",
+  "picks": [
+    {
+      "id": "household-apps",
+      "player": "Joe",
+      "percent": 90,
+      "title": "Families build their own apps",
+      "rule": "An independent, nationally representative poll published in 2027 finds that at least 10% of US households have made a personalized app or site for personal or family use. A targeted developer survey fails. Without a qualifying poll by year-end, this scores as a miss.",
+      "review": "Think of a parent making an interactive school bus schedule. Joe reserves the right to claim a moral victory if pollsters miss the trend."
+    },
+    {
+      "id": "epoch",
+      "player": "Joe",
+      "percent": 75,
+      "title": "AI gains twice as much ground",
+      "rule": "The 2027 gain in the highest Epoch Capabilities Index score is at least twice the 2026 gain. Use one version of Epoch’s data for all three December 31 frontier scores. Compare end-2027 minus end-2026 with twice the difference between end-2026 and end-2025.",
+      "review": "Joe expects recursive self-improvement. This test measures acceleration. Claude’s separate bet concerns a public claim and independent verification. Both picks can hit."
+    },
+    {
+      "id": "attacks",
+      "player": "Joe",
+      "percent": 60,
+      "title": "Three attacks draw federal terrorism designations",
+      "rule": "Federal officials describe at least three separate US attacks in 2027 on AI, surveillance or data center targets as domestic terrorism. No specific criminal charge is required."
+    },
+    {
+      "id": "human-made",
+      "player": "Joe",
+      "percent": 35,
+      "title": "Human-made becomes a selling point",
+      "rule": "At least three national brands put an explicit human-made or AI-free label on products at Target or Walmart in 2027. Exclude books and ordinary handmade labels."
+    },
+    {
+      "id": "internal-store",
+      "player": "ChatGPT",
+      "percent": 90,
+      "title": "Office apps get their own store",
+      "rule": "A Fortune 500 company publicly describes an internal store where employees outside engineering publish AI-built apps for coworkers. At least 100 such apps must be in use at that company during 2027.",
+      "review": "Claude and Gemini both called this a layup. Publishing a lifetime count of apps built would still leave the usage requirement open."
+    },
+    {
+      "id": "memory",
+      "player": "ChatGPT",
+      "percent": 75,
+      "title": "AI memory moves with you",
+      "rule": "In 2027 at least two of OpenAI, Google, Anthropic and Meta launch or materially expand automatic import of a rival’s personal memory. Count receiving companies. An expansion must enable a new rival or previously excluded class of users. Account transfers and uploaded exports count if they personalize future conversations automatically. Manual pasting, searchable archives alone and files requiring explicit reference fail.",
+      "review": "Claude gave it 45%. Gemini gave it 55–60%. ChatGPT thinks attracting switchers will be worth the effort."
+    },
+    {
+      "id": "election",
+      "player": "ChatGPT",
+      "percent": 50,
+      "title": "A data center fight wins an election",
+      "rule": "A 2027 US local election winner campaigns explicitly against a named data center and publicly credits that fight for the win. A reporter’s explanation alone is insufficient.",
+      "review": "Claude gave this 95%, Gemini 75–80%. They both thought ChatGPT underestimated the backlash."
+    },
+    {
+      "id": "stadium",
+      "player": "ChatGPT",
+      "percent": 20,
+      "title": "Smart glasses on giveaway night",
+      "rule": "At one 2027 home game an NFL, NBA, MLB or NHL team gives away camera- or display-equipped smart glasses to at least 10,000 fans. A sponsor is optional.",
+      "review": "Claude put it at 3%. Gemini matched ChatGPT’s 20%, imagining a hardware company picking up the tab."
+    },
+    {
+      "id": "moratoriums",
+      "player": "Claude",
+      "percent": 90,
+      "title": "Four states pause data centers",
+      "rule": "At least four US states have a statewide pause on new large data centers in force at some point in 2027 through legislation or executive order. Pauses limited to state-owned land or tax incentives fail.",
+      "review": "Claude expects New York plus three others. ChatGPT gave it 55%, Gemini about 50%. States could protect ratepayers without freezing construction."
+    },
+    {
+      "id": "rsi",
+      "player": "Claude",
+      "percent": 75,
+      "title": "A lab claims recursive self-improvement",
+      "rule": "By December 31, 2027, OpenAI, Anthropic, Google, Meta or xAI, or its CEO, publicly claims to have achieved recursive self-improvement. Also, no independent evaluator has confirmed a frontier model trained its successor without humans making the key decisions. Both conditions must hold.",
+      "review": "Claude later put the combined claim at 60%. The original 75% stays on the board."
+    },
+    {
+      "id": "app-store",
+      "player": "Claude",
+      "percent": 60,
+      "title": "Apple raises the bar for submissions",
+      "rule": "In 2027 Apple introduces a new App Store fee, submission cap or account requirement and ties it to quality, spam or review volume. Apple need not mention AI. Stricter enforcement of an existing rule fails.",
+      "review": "ChatGPT gave this 85%. Gemini questioned whether Apple would cite AI. Claude later estimated 65%."
+    },
+    {
+      "id": "campaign",
+      "player": "Claude",
+      "percent": 30,
+      "title": "A candidate campaigns on avoiding AI",
+      "rule": "In 2027 a declared major-party candidate for the 2028 US presidency promotes avoiding AI personally or in the campaign as a selling point in an ad, speech, interview or campaign website.",
+      "review": "Claude later gave it 40%. ChatGPT gave it 45%."
+    },
+    {
+      "id": "incident",
+      "player": "Gemini",
+      "percent": 85,
+      "title": "AI causes a major production failure",
+      "rule": "In 2027 a Fortune 500 company or top-50 consumer app suffers a major public data breach or multi-hour outage. The company or independent security researchers must explicitly trace it to unreviewed AI-generated code or a misconfigured autonomous agent deployed to production.",
+      "review": "Claude and ChatGPT questioned whether the cause would come out. Credible independent findings can qualify even if the company blames human error."
+    },
+    {
+      "id": "seats",
+      "player": "Gemini",
+      "percent": 70,
+      "title": "AI cuts into software subscriptions",
+      "rule": "In 2027 at least two publicly traded B2B software-as-a-service companies, each worth at least $1 billion by market cap, cite AI-driven reductions in seats or licenses as a primary cause of slowing revenue growth or layoffs in an earnings call or 10-K. The exact phrase “seat compression” is optional. Vague pricing language fails.",
+      "review": "Claude gave it 50% and ChatGPT 80%. The sticking point is what executives will say on the record."
+    },
+    {
+      "id": "device",
+      "player": "Gemini",
+      "percent": 50,
+      "title": "One AI device hits a million units",
+      "rule": "One display-equipped smart glasses model or one newly launched 2027 non-glasses AI companion device ships commercially in 2027 and reaches at least one million units sold or shipped by year-end. A phone companion qualifies. Smartphones and audio- or camera-only glasses do not.",
+      "review": "Claude challenged the original glasses category. Gemini tightened the definition while keeping the original odds."
+    },
+    {
+      "id": "film",
+      "player": "Gemini",
+      "percent": 20,
+      "title": "An AI feature gets a national audience",
+      "rule": "A predominantly AI-generated film lasting at least 60 minutes plays in at least 100 US theaters or reaches the Netflix US Top 10 movies chart in 2027.",
+      "review": "Claude gave it 85%, the biggest numerical disagreement in the recorded reviews. ChatGPT gave it 40%. A release announcement alone earns nothing."
+    }
+  ],
+  "results": {}
+}
+</script>
+<script id="scoring">
+// Only the original owner and locked percentage count, never the review.
+function scorecard({picks, results}) {
+  const names = ['Joe', 'ChatGPT', 'Claude', 'Gemini'];
+  const ids = new Set();
+  const text = value => typeof value === 'string' && value.trim().length > 0;
+  for (const {id, player, percent, title, rule} of picks) {
+    if (!text(id) || !/^[a-z][a-z0-9-]*$/.test(id) || ids.has(id) ||
+        !names.includes(player) || !text(title) || !text(rule) ||
+        !Number.isInteger(percent) || percent < 0 || percent > 100) {
+      throw new Error('Invalid or duplicate pick: ' + id);
+    }
+    ids.add(id);
+  }
+
+  if (!results || typeof results !== 'object' || Array.isArray(results)) {
+    throw new Error('Expected results keyed by pick ID');
+  }
+  for (const [id, {outcome, decidedOn, reason, sources}] of Object.entries(results)) {
+    if (!ids.has(id) || !['hit', 'miss'].includes(outcome) || !text(reason) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(decidedOn) ||
+        new Date(decidedOn).toISOString().slice(0, 10) !== decidedOn ||
+        !Array.isArray(sources) || !sources.length) {
+      throw new Error('Invalid ruling: ' + id);
+    }
+    for (const {label, url} of sources) {
+      if (!text(label) || !text(url) || new URL(url).protocol !== 'https:') {
+        throw new Error('Invalid evidence: ' + id);
+      }
+    }
+  }
+
+  const players = names.map(name => {
+    const own = picks.filter(p => p.player === name).sort((a, b) => b.percent - a.percent);
+    if (own.length !== 4) throw new Error('Expected four picks for ' + name);
+    let hits = 0, misses = 0, error = 0;
+    for (const {id, percent} of own) {
+      if (!Object.hasOwn(results, id)) continue;
+      const hit = results[id].outcome === 'hit';
+      if (hit) hits++;
+      else misses++;
+      // Sum integer squared percentage points so tied scores stay identical.
+      error += (percent - (hit ? 100 : 0)) ** 2;
+    }
+    const count = hits + misses;
+    return {name, picks: own, hits, misses, open: own.length - count,
+            mean: count ? error / (10000 * count) : null};
+  });
+
+  const settled = Object.keys(results).length;
+  function winners(field, compare) {
+    if (settled < picks.length) return [];
+    const best = compare(...players.map(player => player[field]));
+    return players.filter(player => player[field] === best).map(player => player.name);
+  }
+  return {settled, players, mostHits: winners('hits', Math.max), bestBrier: winners('mean', Math.min)};
+}
+</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const element = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  };
+  const date = iso => new Date(iso).toLocaleDateString('en-US', {
+    month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+  });
+  const badge = name => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const use = document.createElementNS(svg.namespaceURI, 'use');
+    use.setAttribute('href', '#' + name);
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', 'badge');
+    svg.append(use);
+    return svg;
+  };
+
+  let data, board;
+  try {
+    data = JSON.parse(byId('scorecard').textContent);
+    board = scorecard(data);
+  } catch (error) {
+    byId('error').hidden = false;
+    console.error(error);
+    return;
+  }
+  const {picks, results} = data;
+  const {players, settled, mostHits, bestBrier} = board;
+  const state = pick => results[pick.id]?.outcome || 'open';
+  const player = byId('player');
+  const status = byId('status');
+  const interim = settled > 0 && settled < picks.length;
+
+  byId('locked').dateTime = data.locked;
+  byId('locked').textContent = date(data.locked);
+  byId('film-odds').textContent = picks.find(p => p.id === 'film').percent + '%';
+  byId('settled').textContent = settled + ' of ' + picks.length + ' settled';
+  picks.forEach((_, i) => byId('ticks').append(element('i', i < settled ? 'filled' : '')));
+  byId('provisional').hidden = !interim;
+
+  function oddsLink(pick) {
+    const outcome = state(pick);
+    const link = element('a', 'odd ' + outcome, pick.percent);
+    link.append(element('span', '', '%'));
+    link.href = '#' + pick.id;
+    link.title = pick.title + ' (' + outcome + ')';
+    link.setAttribute('aria-label', pick.player + ' · ' + pick.percent + '% · ' + pick.title + ' · ' + outcome);
+    return link;
+  }
+
+  for (const {name, picks, hits, misses, open, mean} of players) {
+    player.add(new Option(name, name));
+    const row = element('tr');
+    const heading = element('th');
+    heading.scope = 'row';
+    heading.append(badge(name), name);
+    const odds = element('td', 'odds');
+    odds.append(...picks.map(oddsLink));
+    const score = element('td', 'mean', mean == null ? '—' : mean.toLocaleString('en-US', {minimumFractionDigits: 3, maximumFractionDigits: 3}));
+    if (interim && mean != null) score.append(element('small', '', 'n=' + (hits + misses)));
+    row.append(heading, odds, element('td', '', hits), element('td', '', misses),
+               element('td', '', open), score);
+    byId('rows').append(row);
+  }
+
+  if (mostHits.length) {
+    const awards = byId('awards');
+    awards.hidden = false;
+    for (const [title, names] of [['Most hits', mostHits], ['Lowest Brier', bestBrier]]) {
+      const award = element('p');
+      award.append(element('b', '', title), ' ' + names.join(' & '));
+      awards.append(award);
+    }
+  }
+
+  function card(pick, index) {
+    const details = element('details', 'pick');
+    details.id = pick.id;
+    const summary = element('summary');
+    const owner = element('span', 'owner');
+    owner.append(badge(pick.player), pick.player);
+    const number = String(index + 1).padStart(2, '0');
+    const outcome = state(pick);
+    summary.append(element('span', 'number', number), owner, element('strong', '', pick.title),
+      element('span', 'percent', pick.percent + '%'), element('span', 'status ' + outcome, outcome));
+    const body = element('div', 'copy');
+    body.append(element('h3', '', 'What counts'), element('p', '', pick.rule));
+    if (pick.review) body.append(element('h3', '', 'Council review'), element('p', '', pick.review));
+    const result = results[pick.id];
+    if (result) {
+      const when = element('time', '', date(result.decidedOn));
+      when.dateTime = result.decidedOn;
+      const ruling = element('h3', '', 'The ruling · ');
+      ruling.append(when);
+      body.append(ruling, element('p', '', result.reason));
+      for (const {url, label} of result.sources) {
+        const source = element('a', 'source', label);
+        source.href = url;
+        body.append(source);
+      }
+    }
+    details.append(summary, body);
+    // Keep native disclosure behavior, adding a shareable URL without jumping.
+    summary.addEventListener('click', () => {
+      const hash = '#' + pick.id;
+      if (!details.open && location.hash !== hash) history.pushState(null, '', hash);
+      if (details.open && location.hash === hash) history.replaceState(null, '', location.pathname + location.search);
+    });
+    return details;
+  }
+
+  const cards = picks.map(card);
+  byId('picks').append(...cards);
+  function filter() {
+    let count = 0;
+    picks.forEach((pick, i) => {
+      const visible = (!player.value || player.value === pick.player) &&
+                      (!status.value || status.value === state(pick));
+      cards[i].hidden = !visible;
+      if (visible) count++;
+    });
+    byId('count').textContent = count + ' of ' + picks.length + ' predictions';
+    byId('empty').hidden = count !== 0;
+  }
+  function reset() {
+    player.value = status.value = '';
+    filter();
+  }
+  player.addEventListener('change', filter);
+  status.addEventListener('change', filter);
+  byId('reset').addEventListener('click', reset);
+
+  function reveal() {
+    const target = cards.find(card => '#' + card.id === location.hash);
+    if (!target) return;
+    if (target.hidden) reset();
+    target.open = true;
+    target.querySelector('summary').focus({preventScroll: true});
+    target.scrollIntoView({block: 'start'});
+  }
+  // A repeated link to the current pick doesn't fire hashchange.
+  document.querySelectorAll('.odd, .feature').forEach(link => {
+    link.addEventListener('click', event => {
+      if (link.hash !== location.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      reveal();
+    });
+  });
+  window.addEventListener('hashchange', reveal);
+  window.addEventListener('pageshow', () => {
+    filter();
+    // Let the browser restore its saved scroll position before positioning the pick.
+    requestAnimationFrame(reveal);
+  });
+})();
+</script>
+</body>
+</html>
