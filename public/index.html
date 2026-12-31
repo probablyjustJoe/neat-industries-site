@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>neat.industries — Made after the kids are asleep.</title>
-<meta name="description" content="Joe’s after-hours projects. A game for JJ, a mustard necklace, shared AI memory, a field guide to locksport, and The Council, where three AIs review my ideas.">
+<meta name="description" content="Joe’s after-hours projects. Six evolving worlds in Meanwhile. A game for JJ, a mustard necklace, shared AI memory, a field guide to locksport, and The Council, where three AIs review my ideas.">
 
 <link rel="canonical" href="https://neat.industries/">
 <meta property="og:title" content="neat.industries — Made after the kids are asleep.">
-<meta property="og:description" content="A Game Boy game for JJ, a mustard necklace, shared AI memory, a locksport workbench and The Council, my panel of three AIs.">
+<meta property="og:description" content="Meanwhile’s six tiny worlds, a Game Boy game for JJ, a mustard necklace, shared AI memory, a locksport workbench and The Council, my panel of three AIs.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://neat.industries/">
 <meta property="og:image" content="https://neat.industries/assets/social-v3.jpg">
@@ -77,7 +77,7 @@ h2{font-weight:800;letter-spacing:-.05em;font-size:clamp(1.9rem,3vw,2.48rem);lin
 .switch svg{width:1.15rem;fill:currentColor}
 .switch button[aria-pressed=true]{color:var(--ink)}
 .switch button[aria-pressed=true] svg,.switch button:hover svg{color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(1rem,1.65vw,1.5rem);padding-bottom:clamp(2.6rem,5.4vw,4.8rem)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,1.65vw,1.5rem);padding-bottom:clamp(2.6rem,5.4vw,4.8rem)}
 .card{display:flex;flex-direction:column;gap:1.17rem}
 .art{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.12;width:100%;border:2px solid #141410;border-radius:14px;background:#cde7f6;transition:transform .2s,box-shadow .2s}
 [data-theme=night] .art{border-color:#f3eddc}
@@ -89,6 +89,8 @@ h2{font-weight:800;letter-spacing:-.05em;font-size:clamp(1.9rem,3vw,2.48rem);lin
 .objects .art>img{width:auto;max-width:none;top:0;transform-origin:50% 1%}
 .brain .art{background:#f9cfdb}
 .brain .art>img{height:80%;width:85%}
+.meanwhile .art{background:#afe5d9}
+.meanwhile .art>img{width:90%;height:90%}
 .council .art{background:#fef7ee}
 .council .art>img{width:88%;height:88%}
 .locks .art{background:#dce8bb}
@@ -250,6 +252,10 @@ h3{font-size:1.1rem}
 </div>
 </div>
 <div class="cards">
+<a class="card meanwhile" href="/meanwhile/">
+<div class="art"><img src="/meanwhile/six.webp" width="1254" height="1254" alt=""></div>
+<div class="copy"><p class="meta">NI-006</p><h3>Meanwhile</h3><p class="desc">Six tiny worlds. Life goes on when nobody’s watching.</p></div>
+</a>
 <a class="card jj" href="/jj-adventure/">
 <div class="art"><img src="/jj-adventure/assets/jj-cheer.webp" width="300" height="335" alt=""></div>
 <div class="copy"><p class="meta">NI-002</p><h3>JJ’s Adventure</h3><p class="desc">My kid stars in a Game Boy game. Level one is our house.</p></div>
