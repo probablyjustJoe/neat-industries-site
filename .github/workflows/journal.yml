@@ -1,0 +1,67 @@
+# Keeps the Field Journal's records on the journal-records branch. See JOURNAL.md.
+# It never touches the site or main, and it can only add files.
+name: Field Journal records
+on:
+  schedule:
+    # 07:02 to 08:20 in Indianapolis. Times are UTC, so both winter and summer hours are listed.
+    # GitHub may delay or drop a run, so there are several. Once the day is recorded, the rest do nothing.
+    - cron: '2,9,16,23,31,41,51 11,12 * * *'
+    - cron: '7,20 12,13 * * *'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to record
+        type: choice
+        options: [receipt, reveal, missed, compare, freeze]
+        required: true
+      text:
+        description: Paste the receipt lines, sealed entries, "DATE OBSERVER reason", or "DATE EDITOR {comparison}". Leave empty for freeze.
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: journal-records
+  cancel-in-progress: false
+jobs:
+  record:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - name: Open the records branch
+        run: |
+          code=0; git ls-remote --exit-code --heads origin journal-records >/dev/null || code=$?
+          if [ "$code" = 0 ]; then
+            git fetch --quiet --depth=1 origin journal-records
+            git worktree add --quiet -B journal-records "$RUNNER_TEMP/records" FETCH_HEAD
+          elif [ "$code" = 2 ]; then
+            git worktree add --quiet --orphan -b journal-records "$RUNNER_TEMP/records"
+          else exit "$code"; fi
+      - name: Record
+        env:
+          ACTION: ${{ inputs.action || 'freeze' }}
+          TEXT: ${{ inputs.text }}
+          JOURNAL_BY: ${{ github.event_name == 'schedule' && 'schedule' || github.actor }}
+        run: |
+          node journal.mjs verify "$RUNNER_TEMP/records"
+          case "$ACTION" in
+            freeze) node journal.mjs daily "$RUNNER_TEMP/records" ;;
+            receipt|reveal|missed|compare) node journal.mjs "$ACTION" "$RUNNER_TEMP/records" "$TEXT" ;;
+          esac
+          node journal.mjs verify "$RUNNER_TEMP/records"
+      - name: Save
+        working-directory: ${{ runner.temp }}/records
+        env:
+          ACTION: ${{ inputs.action || 'freeze' }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          if git rev-parse --verify --quiet HEAD >/dev/null && [ -n "$(git diff --cached --name-only --no-renames --diff-filter=a)" ]; then
+            echo "Records can only be added."; exit 1; fi
+          git diff --cached --name-only
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m "Journal: $ACTION"
+          git push --quiet origin journal-records

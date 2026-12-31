@@ -37,3 +37,8 @@ Match the existing pages: off-white paper background, black ink lines, orange ac
 headlines ending in an orange period, mono labels. Share images are 1200×630 in the same style;
 home-page projects are numbered NI-001, NI-002, … Give a changed share image a new filename so
 link previews refresh.
+
+## Meanwhile Field Journal
+
+Observation rounds, records and publishing follow `JOURNAL.md`. The repo is public: never commit drafts or
+sealed entries, and never edit a published record.

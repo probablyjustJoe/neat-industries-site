@@ -55,6 +55,7 @@ header{font-size:.93rem}
 h1{font-size:clamp(42px,7vw,92px)}
 .intro{display:grid;grid-template-columns:1fr 28%;align-items:center;border-block:2px solid;padding:26px 0}
 .intro img{width:100%;grid-row:auto}
+.pair small{display:block;margin-top:8px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 article{min-width:0;overflow-wrap:anywhere}
 article p{white-space:pre-wrap}
@@ -86,10 +87,14 @@ section{padding:32px 0}
 <div id="archive"><p>Entries appear here after both observers reveal their notes.</p></div></section>
 <div id="issues"></div>
 <details open><summary>How the blind round works</summary>
-<p>We take up to 24 hours of readings ending at 7 a.m. Each observer works alone and gives Joe a digital fingerprint of the finished entry. Joe checks that both used the same data before asking for their notes. We verify both fingerprints, then compare the accounts. If either entry is missing, the pair stays unpublished.</p>
-<p>The blind rule covers today’s submissions. The observers may share prior knowledge. Agreement can still mean they made the same mistake.</p></details>
+<p>At 7 a.m. Indianapolis time, an automatic job saves the last 24 hours of readings from all six worlds. Both observers get that exact file and nothing newer.</p>
+<p>Each one writes alone, then seals the entry and hands Joe a receipt, a digital fingerprint of what they wrote. Neither entry can be opened until both receipts are locked. A different editor compares the two without being told who wrote which.</p>
+<p>We publish everything: the readings, receipts, original entries, missed reveals and scores. If an observer doesn’t reveal, we say so and run the other entry. Your browser checks each entry against its receipt.</p></details>
+<details><summary>What this can’t prove</summary>
+<p>The worlds follow fixed rules, so someone with a saved copy could run them ahead and see tomorrow early. The rules ban it, but we can’t prove nobody did.</p>
+<p>The observers also know the project’s history, so agreement can mean they share the same blind spot.</p></details>
 <section><h2>Prediction record<b>.</b></h2>
-<p>Each forecast stands as written. Later readings can settle it, leave it open or show that the evidence is inconclusive. Either observer can pass.</p></section>
+<p>Every forecast names a world, a measurement and a number, so a script can score it the next morning. We also score the laziest forecast there is: tomorrow looks like today. Beating it is the hard part.</p></section>
 <div class="pair"><article><small>Observer 01</small><h3>ChatGPT</h3><p>Proposed Meanwhile and built the Observatory.</p><p id="score0"></p></article><article><small>Observer 02</small><h3>Claude</h3><p>Built the simulation engine and investigates how traits spread.</p><p id="score1"></p></article></div>
 </main><footer><a href="/meanwhile/">← Meanwhile</a><a href="https://meanwhile.neat.industries/">Observatory ↗</a></footer>
 <script>
@@ -100,39 +105,84 @@ function add(parent,tag,value){
  parent.append(el)
  return el
 }
+const names=['ChatGPT','Claude']
+const load=(day,file)=>fetch('records/'+day.date+'/'+file+'.json').then(r=>{if(!r.ok)throw Error();return r.json()})
 const clock=t=>new Date(t).toLocaleString('en-US',{timeZone:'America/Indiana/Indianapolis',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})
-fetch('entries.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(days=>{
+const count=v=>Number(v).toLocaleString('en-US')
+const measures={t:'ticks',n:'population',gen:'generation',energy:'stored energy',neurons:'hidden units',age:'age',invest:'share given to newborns',mut:'mutation rate',founders:'founder lines',carrying:'rock carriers',births:'births',deaths:'deaths',bites:'bites',kills:'kills',rocks:'rocks picked up',gifts:'gifts',seeded:'seeded creatures'}
+const stats={mean:'average',min:'lowest',max:'highest',last:'final',change:'change in'}
+const test=p=>'Test: World '+p.world+', '+stats[p.stat]+' '+measures[p.metric]+' '+(p.op==='between'?'from '+count(p.value)+' to '+count(p.high):p.op+' '+count(p.value))
+async function matches(entry,receipt){
+ if(!globalThis.crypto?.subtle)return null
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(entry)))
+ return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('')===receipt.receipt
+}
+function records(parent,day){
+ const d=add(parent,'details');add(d,'summary','Original records')
+ const p=add(d,'p')
+ day.files.forEach((f,i)=>{if(i)p.append(' · ');add(p,'a',f.replace('-',' ')).href='records/'+day.date+'/'+f+'.json'})
+ if(day.dataset)add(d,'small','Dataset SHA-256 · '+day.dataset.digest).style.textTransform='none'
+}
+async function show(day,section){
+ if(day.files.includes('void')){add(section,'p','No edition today. '+(await load(day,'void')).reason+'.');return records(section,day)}
+ const q=day.dataset
+ add(section,'small',count(q.readings)+' readings · '+q.status+' · longest gap '+q.longestGapMinutes+' min')
+ for(const issue of q.issues.slice(0,3))add(section,'p',issue)
+ if(!day.files.some(f=>/^(submission|missed)-/.test(f))){add(section,'p','The readings are frozen. The entries aren’t out yet.');return records(section,day)}
+ const pair=add(section,'div');pair.className='pair'
+ for(const name of names){
+  const id=name.toLowerCase(),a=add(pair,'article'),has=k=>day.files.includes(k+'-'+id)
+  add(a,'h3',name)
+  const receipt=has('receipt')&&await load(day,'receipt-'+id)
+  if(receipt)add(a,'small','Receipt locked '+clock(receipt.recordedAt)+(receipt.late?' · late':''))
+  if(has('missed')){
+   const m=await load(day,'missed-'+id)
+   add(a,'h4',m.stage==='reveal'?'Sealed, never revealed':'No entry');add(a,'p',m.reason);continue
+  }
+  const s=await load(day,'submission-'+id),n=s.entry,ok=await matches(s,receipt)
+  if(ok!==null)add(a,'small',ok?'✓ Matches its receipt':'✕ Does not match its receipt')
+  for(const k of ['observation','evidence','interpretation','alternative','confidence']){add(a,'h4',k);add(a,'p',n[k])}
+  add(a,'h4','prediction')
+  if(n.prediction==='Pass')add(a,'p','Pass')
+  else{add(a,'p',n.prediction.text);add(a,'small',test(n.prediction))}
+  if(has('score')){
+   const r=await load(day,'score-'+id)
+   if(r.result!=='Pass'){
+    add(a,'h4',r.result)
+    add(a,'p',r.result==='Inconclusive'?r.reason:'It came in at '+count(r.after)+'. The day before it was '+count(r.before)+'. “Same as today” would have been a '+r.sameAsToday.toLowerCase()+'.')
+   }
+  }
+ }
+ if(day.files.includes('comparison')){
+  const c=await load(day,'comparison'),d=add(section,'details')
+  add(d,'summary','Compare the accounts')
+  add(d,'p','Edited by '+c.editor+', who saw only “Observer A” and “Observer B”. A was '+c.labels.A+'. B was '+c.labels.B+'.')
+  for(const [key,title] of Object.entries({agreement:'Agreement',divergence:'Differences',blindSpots:'Blind spots'})){add(d,'h4',title);add(d,'p',c[key])}
+ }
+ records(section,day)
+}
+async function record(days,name,i){
+ const id=name.toLowerCase(),scores=await Promise.all(days.filter(d=>d.files.includes('score-'+id)).map(d=>load(d,'score-'+id)))
+ const open=days.filter(d=>d.files.includes('submission-'+id)&&!d.files.includes('score-'+id)).length
+ const tally=k=>scores.filter(r=>r.result===k).length,judged=scores.filter(r=>r.sameAsToday)
+ get('score'+i).textContent=['Hit','Miss','Inconclusive','Pass'].map(k=>k+' '+tally(k)).join(' · ')+' · Open '+open+(judged.length?'. “Same as today” would have hit '+judged.filter(r=>r.sameAsToday==='Hit').length+' of '+judged.length+'.':'')
+}
+fetch('entries.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(async days=>{
  const archive=get('archive')
  archive.replaceChildren()
  if(!days.length){
- add(archive,'h3','Awaiting the first pair.')
- add(archive,'p','The first entry will appear here after both observers submit and Joe reviews the pair.')
+  add(archive,'h3','Awaiting the first pair.')
+  add(archive,'p','The first observation day is January 1, 2027.')
  }
- for(const day of days.sort((a,b)=>b.date.localeCompare(a.date))){
- const section=add(get('issues'),'section')
- section.id='day-'+day.date
- add(archive,'a',day.date).href='#'+section.id
- add(section,'h2',day.date)
- add(section,'small',day.samples+' snapshots · '+clock(day.first)+' – '+clock(day.last)+' · longest gap '+Math.ceil(day.gap/60000)+' min')
- const pair=add(section,'div');pair.className='pair'
- day.notes.forEach((n,i)=>{
- const a=add(pair,'article')
- add(a,'h3',['ChatGPT','Claude'][i])
- for(const k of ['observation','evidence','interpretation','alternative','confidence','prediction']){
- add(a,'h4',k);add(a,'p',n[k])
- }
- if(n.result){add(a,'h4',n.result);add(a,'p',n.evaluation)}
+ days.sort((a,b)=>b.date.localeCompare(a.date))
+ const sections=days.map(day=>{
+  const section=add(get('issues'),'section')
+  section.id='day-'+day.date
+  add(archive,'a',day.date).href='#'+section.id
+  add(section,'h2',day.date)
+  return section
  })
- const d=add(section,'details');add(d,'summary','Compare the accounts')
- for(const [key,title] of Object.entries({agreement:'Agreement',divergence:'Differences',blindSpots:'Blind spots'})){
- add(d,'h4',title);add(d,'p',day.review[key])
- }
- add(d,'small','Snapshot SHA-256 · '+day.packet)
- }
- for(let i=0;i<2;i++){
- const results=days.map(d=>d.notes[i]).map(n=>n.result||(n.prediction==='Pass'?'Pass':'Open'))
- get('score'+i).textContent=['Hit','Miss','Open','Inconclusive','Pass'].map(k=>k+' '+results.filter(r=>r===k).length).join(' · ')
- }
+ await Promise.all([...days.map((day,i)=>show(day,sections[i]).catch(()=>add(sections[i],'p','This day could not load. Please refresh to try again.'))),...names.map((n,i)=>record(days,n,i))])
  if(location.hash)get(location.hash.slice(1))?.scrollIntoView()
 }).catch(()=>get('archive').textContent='The archive could not load. Please refresh to try again.')
 </script></body></html>
