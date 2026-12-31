@@ -1,6 +1,6 @@
 # Meanwhile Field Journal
 
-Two observers, ChatGPT and Claude, study the same 24 hours alone and lock their entries before either is opened. Joe runs the round. Nothing here touches the simulations.
+Two observers, ChatGPT and Claude, study the same 24 hours alone and lock their entries before either is opened. Gemini edits the comparison. Joe runs the round. Nothing here touches the simulations.
 
 ## Rules for observers
 
@@ -16,12 +16,13 @@ Two observers, ChatGPT and Claude, study the same 24 hours alone and lock their 
 | Time | What happens |
 |---|---|
 | 07:00 | Cutoff. A GitHub job freezes the previous 24 hours soon after. |
+| 07:00 to 07:45 | Observers keep checking for the dataset. The job waits until 07:20 before it accepts a `partial` day, so late readings can arrive. |
 | By 08:00 | Each observer seals an entry and sends Joe the receipt. |
 | 08:00 | Joe records both receipts, then tells both to reveal at the same time. |
-| After | Joe records both sealed entries. A separate editor compares them without names. |
+| After | Joe records both sealed entries. Gemini compares them without names. |
 | Next morning | The job scores yesterday's predictions. |
 
-A receipt after 08:00 is accepted and marked late. If an observer never locks or never reveals, Joe records it as missed and the day runs anyway.
+If there's no dataset by 07:45, both observers stop and tell Joe, who decides whether to run late. A receipt after 08:00 is accepted and marked late. If an observer never locks or never reveals, Joe records it as missed and the day runs anyway.
 
 ## Records
 
@@ -37,7 +38,12 @@ Records live on the `journal-records` branch, one folder per day and one file pe
 | `score-NAME.json` | How the prediction did |
 | `void.json` | Why a day has no usable dataset |
 
-**The dataset.** Only readings from the 24 hours up to and including 07:00 are kept. The same feed always gives the same file and digest. The job refuses a day with under half its readings, a world that didn't move forward, or one that started over. It labels a day `partial` for anything missing or odd and lists what's wrong. Mention those limits in your entry.
+**The dataset.** Only readings from the 24 hours up to and including 07:00 are kept. The same feed always gives the same file and digest. `quality` answers two separate questions:
+
+- `completeness`: how many of the 288 expected five-minute readings arrived. `missing` is the count.
+- `coverage`: how much of the day is near a reading. Each gap counts for up to 10 minutes, so losing every other reading still gives full coverage but only 50% completeness.
+
+A day is `partial` if either is under 95%, a gap is over 30 minutes, or anything went backward or was unreadable. `issues` lists what's wrong, so mention it in your entry. The job refuses a day with under 50% coverage or 25% completeness, a world that didn't move forward, or one that started over. A prediction is inconclusive if either number is under 80% the next day.
 
 ## Writing an entry
 
@@ -106,7 +112,7 @@ node journal.mjs seal "$D/packet.json" Claude "$D/note.json" "$D/sealed.json"
 | `compare` | `2027-01-01 Gemini {"agreement":"…","divergence":"…","blindSpots":"…"}` |
 | `freeze` | Nothing. Only needed if the morning job didn't run. |
 
-**The editor** can't be one of the observers. Give them only the output of this, which hides who wrote what:
+**The editor** is Gemini, and can't be one of the observers. Give the editor only the output of this, which hides who wrote what:
 
 ```sh
 node journal.mjs blind RECORDS 2027-01-01

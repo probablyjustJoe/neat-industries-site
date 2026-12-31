@@ -15,6 +15,7 @@ export const FEED='https://meanwhile.neat.industries/observations'
 export const OBSERVERS=['ChatGPT','Claude']
 export const ATTEST='I used only the frozen dataset and JOURNAL.md. I ran no simulation forward, looked at nothing after the cutoff, and read no other observer’s notes for this round.'
 const ZONE='America/Indiana/Indianapolis',DAY=86400000,MIN=60000
+const EVERY=5*MIN,EXPECTED=DAY/EVERY // The feed records a reading every five minutes: 288 a day.
 const FIELDS='t n gen energy neurons age invest mut founders acts carrying settled births deaths bites kills rocks gifts seeded'.split(' ')
 const COUNTERS=['t','births','deaths','bites','kills','rocks','gifts','seeded']
 const LEVELS=['n','gen','energy','neurons','age','invest','mut','founders','carrying']
@@ -57,8 +58,14 @@ export function freeze(rows,date){
 function finish(date,start,end,samples,issues){
  if(samples.length<2)throw new Unusable('Fewer than two readings before the cutoff')
  const times=samples.map(s=>s.at),gaps=[...times,end].map((t,i)=>t-(times[i-1]??start))
- const coverage=round(gaps.reduce((a,g)=>a+Math.min(g,10*MIN),0)/DAY),longestGapMinutes=Math.ceil(Math.max(...gaps)/MIN)
+ // Two separate questions. Coverage: how much of the day is within reach of a reading, counting at most
+ // 10 minutes per gap? Completeness: how many of the expected readings arrived? Every other reading
+ // missing leaves full coverage but half the readings.
+ const coverage=round(gaps.reduce((a,g)=>a+Math.min(g,2*EVERY),0)/DAY),longestGapMinutes=Math.ceil(Math.max(...gaps)/MIN)
+ // The first and last gaps are counted together, since a full day can start and end partway between readings.
+ const missing=[...gaps.slice(1,-1),gaps[0]+gaps.at(-1)].reduce((a,g)=>a+Math.max(0,Math.round(g/EVERY)-1),0),completeness=round(Math.max(0,1-missing/EXPECTED))
  if(coverage<.5)throw new Unusable(`Readings cover only ${Math.round(coverage*100)}% of the day`)
+ if(completeness<.25)throw new Unusable(`Only ${Math.round(completeness*100)}% of the expected readings arrived`)
  const wentBack=[]
  for(let w=0;w<6;w++){
   const s=samples.map(x=>x.worlds[w])
@@ -69,8 +76,9 @@ function finish(date,start,end,samples,issues){
    if(back.length){if(!wentBack.includes(w+1))wentBack.push(w+1);issues.push(`World ${w+1}: ${back.join(', ')} went backward at ${local(samples[i].at)}.`)}
   }
  }
+ if(completeness<.95)issues.push(`${missing} of ${EXPECTED} expected readings are missing.`)
  if(coverage<.95||longestGapMinutes>30)issues.push(`Readings cover ${Math.round(coverage*100)}% of the day. The longest gap is ${longestGapMinutes} minutes.`)
- return {version:1,date,start,end,quality:{status:issues.length?'partial':'complete',readings:samples.length,coverage,longestGapMinutes,wentBack,issues:issues.slice(0,40)},samples}
+ return {version:1,date,start,end,quality:{status:issues.length?'partial':'complete',readings:samples.length,expected:EXPECTED,missing,completeness,coverage,longestGapMinutes,wentBack,issues:issues.slice(0,40)},samples}
 }
 export function checkPacket(p){
  sameKeys(p,['version','date','start','end','quality','samples']);assert.equal(p.version,1)
@@ -104,6 +112,7 @@ export function judge(prediction,packet,next,why='There was no usable dataset th
  const before=measure(packet,prediction),simple=holds(prediction,before)
  if(!next)return {result:'Inconclusive',before,reason:why}
  if(next.quality.coverage<.8)return {result:'Inconclusive',before,reason:'The next day’s readings cover less than 80% of the day.'}
+ if(next.quality.completeness<.8)return {result:'Inconclusive',before,reason:'More than 20% of the next day’s readings are missing.'}
  if(next.quality.wentBack.includes(prediction.world))return {result:'Inconclusive',before,reason:'That world’s clock went backward the next day.'}
  const after=measure(next,prediction),right=holds(prediction,after)
  return {result:right?'Hit':'Miss',before,after,sameAsToday:simple===right?'Hit':'Miss'}
@@ -191,8 +200,8 @@ export async function daily(dir,loadRows,now=Date.now()){
  else if(get(dir,date,'packet')||get(dir,date,'void'))out.push(`${date} is already recorded.`)
  else try{
   const p=freeze(await loadRows(),date)
-  if(p.quality.status!=='complete'&&clock<'07:20')throw Error('Readings may still be arriving. Trying again shortly. '+p.quality.issues.at(-1))
-  put(dir,date,'packet',p);out.push(`Froze ${date}: ${p.quality.status}, ${p.quality.readings} readings, digest ${digest(p)}`)
+  if(p.quality.status!=='complete'&&clock<'07:20')out.push('Not frozen yet. Readings may still be arriving, so the next run tries again. '+p.quality.issues.at(-1))
+  else{put(dir,date,'packet',p);out.push(`Froze ${date}: ${p.quality.status}, ${p.quality.readings} of ${EXPECTED} readings, digest ${digest(p)}`)}
  }catch(e){
   if(!(e instanceof Unusable)||clock<'08:00')throw e
   put(dir,date,'void',{date,reason:e.message,recordedAt:new Date(now).toISOString()});out.push(`No edition for ${date}: ${e.message}`)
@@ -249,7 +258,7 @@ export function publish(dir,site){
 }
 export const index=records=>JSON.stringify(days(records).map(date=>{
  const p=get(records,date,'packet'),q=p?.quality
- return {date,files:readdirSync(join(records,date)).map(f=>basename(f,'.json')).sort(),...(p&&{dataset:{digest:digest(p),status:q.status,readings:q.readings,longestGapMinutes:q.longestGapMinutes,issues:q.issues}})}
+ return {date,files:readdirSync(join(records,date)).map(f=>basename(f,'.json')).sort(),...(p&&{dataset:{digest:digest(p),status:q.status,readings:q.readings,expected:q.expected,longestGapMinutes:q.longestGapMinutes,issues:q.issues}})}
 }),null,1)+'\n'
 
 // ---- Command line -----------------------------------------------------------------------------
@@ -271,9 +280,9 @@ const load=async from=>{
 }
 async function main([mode,...a]){
  const by=process.env.JOURNAL_BY||'command line',say=x=>console.log(x)
- if(mode==='digest'){const p=read(a[0]);say(`${p.date} ${checkPacket(p)} ${p.quality.status} ${p.quality.readings} readings`)}
+ if(mode==='digest'){const p=read(a[0]);say(`${p.date} ${checkPacket(p)} ${p.quality.status} ${p.quality.readings} of ${p.quality.expected} readings`);p.quality.issues.forEach(say)}
  else if(mode==='seal'){const [packet,observer,note,out]=a,s=seal(read(packet),observer,read(note));save(out,s);say(`${observer} ${s.date} ${s.packet} ${digest(s)}`)}
- else if(mode==='freeze'){const [from,date,out]=a,p=freeze(await load(from),date);save(out,p);say(`${date} ${digest(p)} ${p.quality.status} ${p.quality.readings} readings`)}
+ else if(mode==='freeze'){const [from,date,out]=a,p=freeze(await load(from),date);save(out,p);say(`${date} ${digest(p)} ${p.quality.status} ${p.quality.readings} of ${p.quality.expected} readings`)}
  else if(mode==='feed'){ // Format check only. Prints no measurements.
   const rows=await load(a[0]||FEED);assert(Array.isArray(rows)&&rows.length);const t=rows.map(r=>r.at)
   assert(rows.every(r=>r.worlds?.length===6&&FIELDS.every(k=>k in r.worlds[0])),'The feed changed shape')

@@ -88,7 +88,7 @@ section{padding:32px 0}
 <div id="issues"></div>
 <details open><summary>How the blind round works</summary>
 <p>At 7 a.m. Indianapolis time, an automatic job saves the last 24 hours of readings from all six worlds. Both observers get that exact file and nothing newer.</p>
-<p>Each one writes alone, then seals the entry and hands Joe a receipt, a digital fingerprint of what they wrote. Neither entry can be opened until both receipts are locked. A different editor compares the two without being told who wrote which.</p>
+<p>Each one writes alone, then seals the entry and hands Joe a receipt, a digital fingerprint of what they wrote. Neither entry can be opened until both receipts are locked. Gemini compares the two without being told who wrote which.</p>
 <p>We publish everything: the readings, receipts, original entries, missed reveals and scores. If an observer doesn’t reveal, we say so and run the other entry. Your browser checks each entry against its receipt.</p></details>
 <details><summary>What this can’t prove</summary>
 <p>The worlds follow fixed rules, so someone with a saved copy could run them ahead and see tomorrow early. The rules ban it, but we can’t prove nobody did.</p>
@@ -126,7 +126,7 @@ function records(parent,day){
 async function show(day,section){
  if(day.files.includes('void')){add(section,'p','No edition today. '+(await load(day,'void')).reason+'.');return records(section,day)}
  const q=day.dataset
- add(section,'small',count(q.readings)+' readings · '+q.status+' · longest gap '+q.longestGapMinutes+' min')
+ add(section,'small',count(q.readings)+' of '+count(q.expected)+' readings · '+q.status+' · longest gap '+q.longestGapMinutes+' min')
  for(const issue of q.issues.slice(0,3))add(section,'p',issue)
  if(!day.files.some(f=>/^(submission|missed)-/.test(f))){add(section,'p','The readings are frozen. The entries aren’t out yet.');return records(section,day)}
  const pair=add(section,'div');pair.className='pair'

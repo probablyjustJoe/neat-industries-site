@@ -42,11 +42,25 @@ test('broken feeds are refused and thin ones are labeled',()=>{
  const odd=feed(D);odd[7].worlds[0].energy=null;const p=J.freeze(odd,D);assert.equal(p.quality.issues[0],'1 unreadable readings were left out.');J.checkPacket(p)
  const edited=structuredClone(p);edited.samples[0].worlds[0].n++;edited.quality.readings++;assert.throws(()=>J.checkPacket(edited))
 })
+test('missing readings are counted separately from time covered',()=>{
+ const q=(keep,date=D)=>J.freeze(feed(date).filter(keep),date).quality,end=J.cutoff(D)
+ assert.deepEqual((({status,readings,expected,missing,completeness,coverage})=>({status,readings,expected,missing,completeness,coverage}))(q(()=>true)),{status:'complete',readings:288,expected:288,missing:0,completeness:1,coverage:1})
+ const half=q((r,i)=>i%2);assert.equal(half.coverage,1);assert.equal(half.completeness,.5);assert.equal(half.missing,144);assert.equal(half.status,'partial');assert.equal(half.issues[0],'144 of 288 expected readings are missing.')
+ assert.equal(q((r,i)=>i%2===0).missing,144)
+ assert.equal(q((r,i)=>i%24!==5).status,'complete','12 missing, spread out');assert.equal(q((r,i)=>i%18!==5).status,'partial','16 missing')
+ assert.throws(()=>q((r,i)=>i%5===4),J.Unusable)
+ const shaky=J.freeze(feed(D).map((r,i)=>({...r,at:Math.min(end,r.at+(i%3-1)*9000)})),D);assert.equal(shaky.quality.missing,0);assert.equal(shaky.quality.status,'complete')
+ const next=J.freeze(feed(N).filter((r,i)=>i%2),N);assert.equal(J.judge(note().prediction,J.freeze(feed(D),D),next).result,'Inconclusive')
+})
+test('a feed that keeps only 24 hours still gives a full day if the job runs by 07:30',()=>{
+ const end=J.cutoff(D),run=m=>J.freeze(feed(D).filter(r=>r.at>end-86400000+m*60000),D).quality
+ assert.equal(run(9).status,'complete');assert.equal(run(23).status,'complete');assert.equal(run(51).status,'partial')
+})
 test('the morning job waits, freezes once, and records a day with no usable data',async()=>{
  const d=dir(),never=()=>{throw Error('should not load')}
  assert.match((await J.daily(d,never,at(D,'06:59')))[0],/Too early/)
  const thin=()=>feed(D).filter(r=>r.at<J.cutoff(D)-2*HOUR)
- await assert.rejects(J.daily(d,thin,at(D,'07:05')),/still be arriving/);assert.ok(!existsSync(join(d,D)))
+ assert.match((await J.daily(d,thin,at(D,'07:05')))[0],/still be arriving/);assert.ok(!existsSync(join(d,D)))
  await J.daily(d,thin,at(D,'07:25'));assert.match((await J.daily(d,never,at(D,'07:31')))[0],/already recorded/)
  await assert.rejects(J.daily(d,()=>[],at(N,'07:25')),J.Unusable)
  await J.daily(d,()=>[],at(N,'08:07'));assert.ok(existsSync(join(d,N,'void.json')));J.verify(d)
